@@ -631,7 +631,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     <div class="banner-left">
       <div class="course-pill">ICE415: Introduction to Image Processing · TEAM 007x · KMUTT</div>
       <div class="poster-title">Fast 360° Noise- &amp; Damage-Tolerant 1D Barcode Decoding</div>
-      <div class="poster-subtitle">ระบบค้นหาและถอดรหัสบาร์โค้ด 1 มิติแบบไม่ใช้ AI (100% Classical DIP) แก้ปัญหาสแกนช้าบนภาพ 9MP, สัญญาณรบกวนสูง และเส้นบาร์โค้ดขาด 1–4 เส้น</div>
+      <div class="poster-subtitle">ระบบตรวจจับและถอดรหัสบาร์โค้ด 1 มิติ ด้วยการประมวลผลภาพดิจิทัลเชิงคลาสสิก สำหรับภาพถ่ายความละเอียด 9MP ที่มีสัญญาณรบกวน รอยฉีกขาด 1–4 เส้น และมุมเอียงหลายทิศทาง</div>
       <div class="authors-bar">
         <div><strong>Korndanai Pongsuparn</strong> <span>(66080502216 · กรณ์ดนัย ป้องสุพรรณ)</span></div>
         <div><strong>Kampanart Suangtho</strong> <span>(66080502218 · กัมปนาท สวงโท)</span></div>
@@ -659,8 +659,8 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           </div>
           <span class="tpl-tag">Overview</span>
         </div>
-        <p><strong>Input:</strong> A 9MP smartphone photo (<code>2252×4000</code>) of a tilted, noisy, or torn 1D barcode label. <strong>Output:</strong> Localized bounding box and verified 13-digit EAN-13/UPC-A code (or safe reject).</p>
-        <p class="th">Cashiers and warehouse staff waste time and make typos typing 13 digits by hand whenever glare, 90° angle, or 1–4 missing bars stall scanners (แคชเชียร์/คลังสินค้าต้องพิมพ์เลข 13 หลักเองเมื่อบาร์โค้ดเอียง มี noise หรือขาดจนสแกนไม่ได้).</p>
+        <p><strong>Input:</strong> A 9MP smartphone photograph (<code>2252×4000</code> px) containing a skewed, noisy, or partially damaged 1D barcode. <strong>Output:</strong> Localized bounding region and a checksum-verified 13-digit EAN-13/UPC-A code (or a safe rejection).</p>
+        <p class="th"><strong>Motivation:</strong> In retail checkout and warehouse inventory, manual entry of 13-digit codes when damaged or tilted labels fail to scan reduces throughput and introduces human transcription errors (ในงานคลังสินค้าและจุดชำระเงิน การกรอกรหัส 13 หลักด้วยตนเองเมื่อบาร์โค้ดชำรุดหรือเอียงทำให้เกิดความล่าช้าและความผิดพลาดได้ง่าย).</p>
       </div>
 
       <!-- PANEL 2 -->
@@ -669,7 +669,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="num-badge bg-slate">2</div>
           <div class="tpl-titles">
             <div class="tpl-en c-slate">Dataset &amp; Ground Truth</div>
-            <div class="tpl-th">ชุดข้อมูลและเฉลยอ้างอิง</div>
+            <div class="tpl-th">ชุดข้อมูลและข้อมูลเฉลยอ้างอิง</div>
           </div>
           <span class="tpl-tag">50 Images (18/32)</span>
         </div>
@@ -677,38 +677,38 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="fig-wrap">
             <img src="{imgs['v_grid']}" alt="3x2 Real Sample Images">
           </div>
-          <div class="caption">Fig 1. Sampled 3×2 range of conditions: raw S25 Ultra photos (90°, cluttered tilt, dark background) plus 1:1 native-resolution heavy noise (σ=70), 3-bar physical cut, and glare variants.</div>
+          <div class="caption">Fig 1. Representative 3×2 sample set: untouched Samsung Galaxy S25 Ultra photographs (90° orientation, cluttered background, low illumination) and native 1:1 resolution variants with Gaussian noise (σ = 70), 3-bar erasure, and specular glare.</div>
         </div>
 
         <table>
           <tr>
             <th class="left" style="width: 34%;">Property</th>
-            <th class="left">Value</th>
+            <th class="left">Specification</th>
           </tr>
           <tr>
-            <td class="left"><strong>Images</strong></td>
-            <td class="left"><strong>50</strong> (min 40): 16 raw + 34 native <code>1040×1040</code> crops</td>
+            <td class="left"><strong>Total Images</strong></td>
+            <td class="left"><strong>50</strong> (≥ 40 required): 16 raw photos + 34 native <code>1040×1040</code> crops</td>
           </tr>
           <tr>
-            <td class="left"><strong>Capture device</strong></td>
-            <td class="left">Samsung Galaxy S25 Ultra (<code>2252×4000</code>) &amp; team phone</td>
+            <td class="left"><strong>Capture Device</strong></td>
+            <td class="left">Samsung Galaxy S25 Ultra (<code>2252×4000</code> px) &amp; mobile camera</td>
           </tr>
           <tr>
-            <td class="left"><strong>Lighting conditions</strong></td>
-            <td class="left">Indoor fluorescent, specular glare, diagonal shadow, dark ISO</td>
+            <td class="left"><strong>Illumination</strong></td>
+            <td class="left">Indoor ambient lighting, specular reflection, diagonal shadow, low-light ISO</td>
           </tr>
           <tr>
-            <td class="left"><strong>Ground truth by</strong></td>
-            <td class="left">Both members (~2 hrs): read digits, verify Mod-10 &amp; draw bbox</td>
+            <td class="left"><strong>Ground Truth</strong></td>
+            <td class="left">Annotated by both team members (~2 hours): 13-digit verification, Mod-10 validation &amp; tight bbox</td>
           </tr>
           <tr>
-            <td class="left"><strong>Dev / Test split</strong></td>
-            <td class="left"><strong>18 Dev</strong> (tuning) / <strong>32 Held-out Test</strong> (final eval)</td>
+            <td class="left"><strong>Data Partition</strong></td>
+            <td class="left"><strong>18 Dev</strong> (parameter tuning) / <strong>32 Held-out Test</strong> (final evaluation)</td>
           </tr>
         </table>
 
         <div class="note-box">
-          <p class="th"><strong>Ground Truth &amp; Image Ownership:</strong> All 16 base product photos were taken by Team 007x ourselves (zero external/third-party images). Both members labelled and Modulo-10 cross-checked all 13-digit codes and tight bounding boxes before splitting Dev/Test.</p>
+          <p class="th"><strong>Ground Truth &amp; Image Ownership:</strong> All 16 source photographs were captured directly by Team 007x without external or third-party datasets. Both members independently verified the Modulo-10 check digits and bounding coordinates prior to splitting the Dev and Held-out Test sets.</p>
         </div>
       </div>
     </section>
@@ -721,13 +721,13 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="num-badge bg-teal">3</div>
           <div class="tpl-titles">
             <div class="tpl-en c-teal">Method</div>
-            <div class="tpl-th">วิธีการ (100% Classical DIP · Zero AI)</div>
+            <div class="tpl-th">ระเบียบวิธีดำเนินงาน (การประมวลผลภาพดิจิทัลเชิงคลาสสิก)</div>
           </div>
         </div>
 
         <!-- PIPELINE DIAGRAM -->
         <div class="pipe-diagram">
-          <div class="p-node"><div class="pn-k">Input</div><div class="pn-v">9MP Photo</div></div>
+          <div class="p-node"><div class="pn-k">Input</div><div class="pn-v">9MP Image</div></div>
           <div class="p-arr">→</div>
           <div class="p-node"><div class="pn-k">S1 · Scale</div><div class="pn-v">1100px + MAD</div></div>
           <div class="p-arr">→</div>
@@ -745,16 +745,16 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="fig-wrap">
             <img src="{imgs['v_steps']}" alt="Step-by-Step Pipeline Output">
           </div>
-          <div class="caption">Fig 2. Step-by-step output on the SAME broken-3-bar image (<code>rbroken_03_3bar_vert</code>): Coarse ROI → Tensor Coherency → CCA → Hough Align → Vertical Denoise 21 Lines → Mod-10 solves digit <code>4</code> → <strong>8854060607011</strong>.</div>
+          <div class="caption">Fig 2. Intermediate visualization on the same 3-bar damaged sample (<code>rbroken_03_3bar_vert</code>): Coarse ROI localization → Structure Tensor coherency → Morphological CCA → Hough alignment → Vertical filtering across 21 scanlines → Mod-10 erasure solution yielding <strong>8854060607011</strong>.</div>
         </div>
 
         <!-- 1-LINE REASONS & SETTLED PARAMETERS -->
         <div class="method-list">
-          <div class="m-item"><strong>S1 Coarse Scale (<code>max_loc_dim=1100</code>, MAD guard):</strong> Downscales localization while keeping full-res decode crops; cuts 9MP time {sp['speedup_x']:.1f}× ({sp['mean_no_coarse_ms']:.1f} → {sp['mean_coarse_ms']:.1f} ms).</div>
-          <div class="m-item"><strong>S2 Structure Tensor (<code>σ<sub>w</sub></code> + Sobel bridge):</strong> Measures 360° bar coherency and rejects 2D QR/text; directional <code>|Gx|−|Gy|</code> drops 45°/90° shots.</div>
-          <div class="m-item"><strong>S3 Bar-Normal Align + Hough (<code>±18°</code>):</strong> Rotates along ½ atan2(2J<sub>xy</sub>, J<sub>xx</sub>−J<sub>yy</sub>) instead of raw contours so scanlines cross bars at 90°.</div>
-          <div class="m-item"><strong>S4 Vertical Blur (<code>1×k<sub>v</sub></code>, <code>21</code> scanlines):</strong> Smooths strictly along bars via 25/50/75% fusion; 2D Gaussian smears 1T edges.</div>
-          <div class="m-item"><strong>S5 7-bit LUT + 3-Tier Recovery:</strong> Center-Guard <code>01010</code> anchor + unique Mod-10 inverse (<code>gcd(3,10)=1</code>) + tear guard stops false reads (0 FP). All parameters tuned on 18 Dev images only.</div>
+          <div class="m-item"><strong>S1 Coarse-to-Fine Scaling (<code>max_loc_dim = 1100</code>, MAD guard):</strong> Reduces localization complexity while retaining full-resolution crops for decoding, accelerating 9MP processing by {sp['speedup_x']:.1f}× ({sp['mean_no_coarse_ms']:.1f} → {sp['mean_coarse_ms']:.1f} ms).</div>
+          <div class="m-item"><strong>S2 Structure Tensor (<code>σ<sub>w</sub></code> + Sobel bridge):</strong> Quantifies 360° directional coherency and suppresses 2D patterns (QR/text), whereas <code>|Gx|−|Gy|</code> fails on 45° and 90° orientations.</div>
+          <div class="m-item"><strong>S3 Bar-Normal &amp; Hough Deskew (<code>±18°</code>):</strong> Aligns via ½ atan2(2J<sub>xy</sub>, J<sub>xx</sub>−J<sub>yy</sub>) rather than raw contour boxes to ensure orthogonal scanline sampling.</div>
+          <div class="m-item"><strong>S4 Vertical-Only Filtering (<code>1×k<sub>v</sub></code>, <code>21</code> scanlines):</strong> Attenuates noise via 25/50/75% order-statistic fusion without blurring narrow 1T horizontal bar transitions, unlike isotropic 2D Gaussian filtering.</div>
+          <div class="m-item"><strong>S5 Vectorized LUT &amp; 3-Tier Recovery:</strong> Employs Center-Guard <code>01010</code> anchoring, algebraic Mod-10 inversion (<code>gcd(3,10) = 1</code>), and a physical tear consistency check to maintain 0 false positives. Parameters were tuned strictly on the 18-image Dev split.</div>
         </div>
       </div>
 
@@ -764,13 +764,13 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="num-badge bg-purple">4</div>
           <div class="tpl-titles">
             <div class="tpl-en c-purple">Our Own Twist</div>
-            <div class="tpl-th">มุมของเราเอง (Creativity Claim)</div>
+            <div class="tpl-th">แนวคิดริเริ่มและข้อได้เปรียบหลัก</div>
           </div>
-          <span class="tpl-tag">+10 Bonus Marks</span>
+          <span class="tpl-tag">Creativity Criteria</span>
         </div>
 
         <div class="callout-purple">
-          <p>We claim <strong>F2 (+4)</strong>, <strong>F3 (+3)</strong>, and <strong>F4 (+3)</strong>: combining 1D vertical-only denoising with Center-Guard anchoring and unique Mod-10 erasure recovery solves 1–4 missing bars where standard Otsu scores <code>0%</code> (<strong>F2</strong>), on a custom 50-image S25 Ultra dataset with real tears and heavy ISO grain (<strong>F3</strong>). We rigorously compare Baseline vs Ours on 32 held-out Test images plus a 9MP speed ablation (<code>{sp['speedup_x']:.1f}×</code> faster, <code>0 FP</code>) (<strong>F4</strong>).</p>
+          <p>We claim <strong>F2 (+4)</strong>, <strong>F3 (+3)</strong>, and <strong>F4 (+3)</strong>: integrating anisotropic vertical denoising with Center-Guard anchoring and unique Modulo-10 algebraic recovery decodes 1–4 bar erasures where baseline Otsu thresholding yields <code>0%</code> (<strong>F2</strong>), evaluated on an original 50-image Samsung S25 Ultra dataset with physical tears and ISO grain (<strong>F3</strong>). We systematically benchmark Baseline against our proposed pipeline on 32 held-out Test images alongside a 9MP localization speedup ablation (<code>{sp['speedup_x']:.1f}×</code>, <code>0 FP</code>) (<strong>F4</strong>).</p>
         </div>
 
         <table>
@@ -843,11 +843,11 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="fig-wrap">
             <img src="{imgs['v_study']}" alt="Parameter Studies">
           </div>
-          <div class="caption">Fig 3. Parameter studies on 4 real bases: (A) Missing 0–5 vertical bars (Ours <code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Gaussian noise σ = 0..80. Test latency: <code>{ot['mean_ms']:.1f} ms</code> (Med <code>{ot['median_ms']:.1f} ms</code>), Mean IoU: <code>{bt['mean_iou']:.3f} → {ot['mean_iou']:.3f}</code>.</div>
+          <div class="caption">Fig 3. Controlled parameter evaluations across 4 source images: (A) Vertical bar erasure of 0–5 modules (Proposed <code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Additive Gaussian noise σ = 0..80. Test runtime: mean <code>{ot['mean_ms']:.1f} ms</code> (median <code>{ot['median_ms']:.1f} ms</code>); Mean IoU: <code>{bt['mean_iou']:.3f} → {ot['mean_iou']:.3f}</code>.</div>
         </div>
 
         <div class="callout-amber">
-          <p class="th"><strong>Why These Metrics Fit:</strong> Retail checkout requires exact 13-digit match and <strong>100% Checksum Integrity (0 FP)</strong> so damaged barcodes never mischarge, while <strong>9MP Latency</strong> proves mobile viability (8/8 = 100% on Shadow &amp; 45°–180° Skew).</p>
+          <p class="th"><strong>Metric Selection:</strong> Retail inventory requires exact 13-digit accuracy and <strong>100% Checksum Integrity (0 FP)</strong> to prevent erroneous pricing, while <strong>9MP Latency</strong> validates practical mobile responsiveness.</p>
         </div>
       </div>
 
@@ -857,7 +857,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="num-badge bg-red">6</div>
           <div class="tpl-titles">
             <div class="tpl-en c-red">Failure Cases</div>
-            <div class="tpl-th">กรณีที่พัง (3 Real Failing Inputs)</div>
+            <div class="tpl-th">กรณีศึกษาที่ไม่สามารถถอดรหัสได้</div>
           </div>
         </div>
 
@@ -865,14 +865,14 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="fig-wrap">
             <img src="{imgs['failures']}" alt="3 Actual Real Failing Inputs">
           </div>
-          <div class="caption">Fig 4. Actual failing real photos showing localized ROI (when found) and safe <code>REJECTED (None)</code> output (0 False Positives).</div>
+          <div class="caption">Fig 4. Representative real-world failure cases illustrating localized candidate regions (where applicable) and safe <code>REJECTED (None)</code> outputs (0 false positives).</div>
         </div>
 
         <div class="callout-red">
           <ul>
-            <li class="th"><strong>1. Nivea Bottle (<code>real_03</code>) — Stage 2/4:</strong> Specular flash glare + curved text inside quiet zone break 1D bar continuity → <em>Fix:</em> glare inpainting.</li>
-            <li class="th"><strong>2. Skechers Shelf UPC-A (<code>225900</code>) — Stage 4/5:</strong> Shallow-DoF camera defocus merges <code>1T</code> bars below Nyquist → <em>Fix:</em> 1D Wiener deblurring.</li>
-            <li class="th"><strong>3. Code-128 Plushie Tag (<code>225906</code>) — Stage 5:</strong> Localized cleanly, then Mod-10/95-bit gate rejects non-EAN-13 symbology → <em>Fix:</em> Code-128 LUT.</li>
+            <li class="th"><strong>1. Nivea Container (<code>real_03</code>) — Stage 2/4:</strong> Specular flash glare and overlapping bottle typography intrude on the quiet zone, disrupting 1D bar continuity. <em>Mitigation:</em> Specular highlight inpainting.</li>
+            <li class="th"><strong>2. Skechers Shelf Tag UPC-A (<code>225900</code>) — Stage 4/5:</strong> Shallow depth-of-field defocus merges adjacent 1T bars below the Nyquist resolution limit. <em>Mitigation:</em> 1D Wiener deconvolution.</li>
+            <li class="th"><strong>3. Code-128 Plushie Label (<code>225906</code>) — Stage 5:</strong> Localized accurately, then rejected by the 95-bit Mod-10 verification gate as a non-EAN-13 symbology. <em>Mitigation:</em> Extend LUT tables to Code-128.</li>
           </ul>
         </div>
       </div>
@@ -883,12 +883,12 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="num-badge bg-slate">7</div>
           <div class="tpl-titles">
             <div class="tpl-en c-slate">Conclusion &amp; Limits</div>
-            <div class="tpl-th">สรุปและข้อจำกัด</div>
+            <div class="tpl-th">สรุปผลและข้อจำกัดของระบบ</div>
           </div>
         </div>
-        <p><strong>Works:</strong> Reaches <strong>{ot['decoding_acc']:.1f}%</strong> Held-out Test decode (4.2× Baseline), <strong>{sp['speedup_x']:.1f}×</strong> faster 9MP localization (<code>{sp['mean_coarse_ms']:.1f} ms</code>), and <strong>0 FP</strong> on clean, skewed, noisy, and 1–4 bar broken labels.</p>
-        <p><strong>Does Not Work:</strong> Fails on strong optical defocus (<code>225900</code>), severe tears wiping ≥5 bars or 2+ digits, and non-EAN-13/UPC-A codes (<code>225906</code>).</p>
-        <p class="th"><strong>With one more month, we would:</strong> add 1D Wiener deconvolution in Stage 4 for shelf defocus and a Code-128 lookup table in Stage 5 (ถ้ามีเวลาอีก 1 เดือน เราจะเพิ่ม 1D deconvolution แก้ภาพเบลอ และรองรับ Code-128).</p>
+        <p><strong>Summary of Performance:</strong> The proposed system achieves <strong>{ot['decoding_acc']:.1f}%</strong> accuracy on the Held-out Test set (4.2× Baseline), accelerates 9MP localization by <strong>{sp['speedup_x']:.1f}×</strong> (<code>{sp['mean_coarse_ms']:.1f} ms</code>), and guarantees <strong>0 false positives</strong> across clean, skewed, noisy, and 1–4 bar damaged inputs.</p>
+        <p><strong>Limitations:</strong> Decoding remains infeasible under severe optical defocus (<code>225900</code>), extensive tears erasing ≥5 modules or 2+ digits, and unsupported Code-128 symbologies (<code>225906</code>).</p>
+        <p class="th"><strong>Future Work (One-Month Extension):</strong> Integrate 1D Wiener deconvolution in Stage 4 for out-of-focus labels and expand Stage 5 to support Code-128 decoding (หากมีระยะเวลาเพิ่มเติม 1 เดือน จะเพิ่มอัลกอริทึม 1D Wiener deconvolution ใน Stage 4 และรองรับมาตรฐาน Code-128 ใน Stage 5).</p>
       </div>
     </section>
 
@@ -900,17 +900,17 @@ def build_poster_html(data: dict, imgs: dict) -> str:
       <div class="num-badge bg-slate">8</div>
       <div class="tpl-titles" style="flex-direction: row; align-items: baseline; gap: 5mm;">
         <div class="tpl-en c-slate">References &amp; Image Credits</div>
-        <div class="tpl-th" style="margin-top: 0;">เอกสารอ้างอิงและเครดิตภาพ</div>
+        <div class="tpl-th" style="margin-top: 0;">เอกสารอ้างอิงและแหล่งที่มาของภาพ</div>
       </div>
-      <span class="tpl-tag">All Metrics Verified via <code>python evaluate.py</code></span>
+      <span class="tpl-tag">Reproducible via <code>python evaluate.py</code></span>
     </div>
     <p class="refs-line">
       <strong>References:</strong> [1] R. C. Gonzalez &amp; R. E. Woods, <em>Digital Image Processing</em> (4th Ed.). &nbsp;·&nbsp;
-      [2] GS1 General Specifications (EAN-13 / UPC-A Symbology &amp; Mod-10 Checksum). &nbsp;·&nbsp;
+      [2] GS1 General Specifications (EAN-13 / UPC-A Symbology &amp; Modulo-10 Check Digit). &nbsp;·&nbsp;
       [3] O. Gallo &amp; R. Manduchi (2011), <em>Reading 1D Barcodes with Mobile Phones Using Deformable Templates</em>, IEEE TPAMI. &nbsp;·&nbsp;
       [4] B. Jähne, <em>Digital Image Processing</em> (Local Structure Tensor Coherency). &nbsp;&nbsp;|&nbsp;&nbsp;
-      <strong>Image Credits:</strong> 100% captured by Team 007x (KMUTT) — zero third-party images used. &nbsp;&nbsp;|&nbsp;&nbsp;
-      <strong>Code:</strong> <code>{REPO_URL}</code>
+      <strong>Image Credits:</strong> All original photographs were captured by Team 007x (KMUTT); no external images were used. &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Repository:</strong> <code>{REPO_URL}</code>
     </p>
   </footer>
 </div>
@@ -941,18 +941,33 @@ def build_report_html(data: dict, imgs: dict) -> str:
     c3_n, c3_b, c3_o = cat_count("03_real_broken_1to4bars")
     c4_n, c4_b, c4_o = cat_count("04_real_shadow_and_skew")
 
+    sp_times = [float(r["no_coarse_ms"]) for r in sp["samples"]]
+    sp_min_ms = min(sp_times) if sp_times else 0.0
+    sp_max_ms = max(sp_times) if sp_times else 0.0
+
     sp_rows_html = "\n".join(
         f"<tr><td class='left'><code>{r['filename']}</code> ({r['id']})</td><td>{r['shape']}</td><td>{r['no_coarse_ms']:.1f} ms</td><td><strong>{r['coarse_ms']:.1f} ms</strong></td><td><strong>{r['speedup']:.1f}x</strong></td></tr>"
         for r in sp["samples"]
     )
 
+    formal_fail_desc = {
+        "real_03_nivea_bottle.jpg": "Stage 2/4: แสงสะท้อนแฟลชและข้อความบนขวดรบกวน Quiet Zone",
+        "20261201_225900.jpg": "Stage 4/5: กล้องหลุดโฟกัสและแสงน้อย ทำให้แท่ง 1T เบลอรวมกัน",
+        "20261201_225906.jpg": "Stage 5: ระบุกรอบถูกต้อง แต่เป็นมาตรฐาน Code-128 (นอก EAN-13)",
+        "rfail_01_motion_blur25.jpg": "Stage 4: Motion Blur รุนแรง (k=25 px ≫ 1T) สูญเสียความถี่สูง",
+        "rfail_02_defocus_sigma12.jpg": "Stage 4/5: ภาพหลุดโฟกัสขั้นรุนแรง (σ=12 px) กลบขอบ Guard",
+        "rfail_03_torn_40pct.jpg": "Stage 5: ฉลากขาดหาย 40% (>4 หลัก และ Center Guard)",
+        "rfail_04_extreme_lowres.jpg": "Stage 4/5: ความละเอียดต่ำมาก (0.15×; 1T < 0.8 px ต่ำกว่า Nyquist)",
+    }
+
     fail_rows_html = ""
     for r in ours_rows:
         if r["is_failure_case"]:
+            fdesc = formal_fail_desc.get(r["filename"], r["description"])
             fail_rows_html += (
                 f"<tr><td class='left'><code>{r['filename']}</code></td><td>{r['split']}</td>"
                 f"<td><code>{r['ground_truth_code']}</code></td><td><code>{r['predicted_code'] or 'REJECTED'}</code></td>"
-                f"<td>{r['iou']:.2f}</td><td class='left'>{r['description']}</td></tr>"
+                f"<td>{r['iou']:.2f}</td><td class='left'>{fdesc}</td></tr>"
             )
 
     return f"""<!DOCTYPE html>
@@ -1168,23 +1183,23 @@ def build_report_html(data: dict, imgs: dict) -> str:
     </div>
 
     <div class="abstract">
-      <strong>บทคัดย่อ (Abstract):</strong> รายงานฉบับนี้นำเสนอการปรับปรุงระบบค้นหาและถอดรหัสบาร์โค้ด 1 มิติ (EAN-13 / UPC-A) ด้วยวิธีการประมวลผลภาพดิจิทัลแบบคลาสสิก 100% (ไม่ใช้ Deep Learning หรือ AI) เพื่อแก้ไขข้อบกพร่องหลัก 3 ประการจากการนำเสนอครั้งก่อน ได้แก่ (1) ความเร็วในการประมวลผลภาพสมาร์ตโฟนความละเอียด 9MP (<code>2252×4000</code> px) ที่ล่าช้า, (2) การทดสอบบนภาพสังเคราะห์ที่ขาดความสมจริงเมื่อเทียบกับภาพถ่ายจริงจากกล้อง Samsung Galaxy S25 Ultra ที่มีสัญญาณรบกวนและความเอียง, และ (3) การไม่สามารถถอดรหัสบาร์โค้ดที่เส้นขาดหายไป 1–4 เส้น ระบบใหม่ผสาน <em>Coarse-to-Fine Scale Localization</em>, <em>Rotation-Invariant Structure Tensor</em> (0°–360°), <em>Anisotropic Vertical-Only Denoising</em>, <em>21-Line Order-Statistic Fusion</em> และ <em>3-Tier Algebraic Mod-10 Erasure Recovery</em> ผลทดสอบบนชุด Held-out Test (32 ภาพจากชุดข้อมูลจริง 50 ภาพ) แสดงให้เห็นว่าอัตราการถอดรหัสแม่นยำเพิ่มขึ้นจาก <strong>{bt['decoding_acc']:.1f}% → {ot['decoding_acc']:.1f}%</strong>, ความแม่นยำการระบุตำแหน่งเพิ่มจาก <strong>{bt['localization_acc']:.1f}% → {ot['localization_acc']:.1f}%</strong>, ลดเวลาประมวลผลภาพ 9MP ลง <strong>{sp['speedup_x']:.1f}×</strong> ({sp['mean_no_coarse_ms']:.1f} ms → <strong>{sp['mean_coarse_ms']:.1f} ms</strong>) และคงความถูกต้องของ Checksum ที่ <strong>100.0% (0 False Positives)</strong>
+      <strong>บทคัดย่อ (Abstract):</strong> รายงานฉบับนี้นำเสนอการพัฒนาระบบตรวจจับและถอดรหัสบาร์โค้ด 1 มิติ (EAN-13 และ UPC-A) ด้วยวิธีการประมวลผลภาพดิจิทัลเชิงคลาสสิก เพื่อแก้ไขข้อจำกัดสำคัญ 3 ประการจากการประเมินผลระบบต้นแบบเดิม ได้แก่ (1) เวลาในการประมวลผลภาพถ่ายจากสมาร์ตโฟนความละเอียด 9MP (<code>2252×4000</code> px) ที่ค่อนข้างสูง, (2) ชุดข้อมูลทดสอบเดิมที่ยังขาดความหลากหลายของสภาพแสง มุมเอียง และสัญญาณรบกวนเทียบเท่าภาพถ่ายจริงจากกล้อง Samsung Galaxy S25 Ultra, และ (3) ข้อจำกัดในการถอดรหัสบาร์โค้ดที่เส้นบาร์เสียหายหรือขาดหายไป 1–4 เส้น ระบบที่พัฒนาขึ้นใหม่ผสานเทคนิค <em>Coarse-to-Fine Scale Localization</em>, <em>Rotation-Invariant Structure Tensor</em> (0°–360°), <em>Anisotropic Vertical-Only Denoising</em>, <em>21-Line Order-Statistic Fusion</em> และ <em>3-Tier Algebraic Modulo-10 Erasure Recovery</em> ผลการประเมินบนชุดทดสอบอิสระ (Held-out Test, 32 ภาพ จากชุดข้อมูลทั้งหมด 50 ภาพ) แสดงให้เห็นว่าอัตราความถูกต้องในการถอดรหัสเพิ่มขึ้นจาก <strong>{bt['decoding_acc']:.1f}% เป็น {ot['decoding_acc']:.1f}%</strong> ความแม่นยำในการระบุตำแหน่งเพิ่มขึ้นจาก <strong>{bt['localization_acc']:.1f}% เป็น {ot['localization_acc']:.1f}%</strong> สามารถลดเวลาประมวลผลภาพ 9MP ลงได้ <strong>{sp['speedup_x']:.1f} เท่า</strong> (จากเฉลี่ย {sp['mean_no_coarse_ms']:.1f} ms เหลือ <strong>{sp['mean_coarse_ms']:.1f} ms</strong>) และรักษาความถูกต้องของรหัสตรวจสอบ (Checksum Integrity) ได้ <strong>{ot['checksum_integrity']:.1f}% (0 False Positives)</strong>
     </div>
 
-    <h2>1. ปัญหาและแรงจูงใจ (Problem Statement &amp; Instructor Feedback)</h2>
-    <p>ในการออกแบบระบบสแกนบาร์โค้ด 1 มิติสำหรับใช้งานจริงบนภาพถ่ายมือถือ ระบบ Baseline เดิมที่ใช้ Single-Scale Sobel + Otsu 1-Scanline ประสบข้อจำกัดสำคัญ 3 ด้านตามข้อเสนอแนะของอาจารย์ผู้สอน:</p>
+    <h2>1. ปัญหาและวัตถุประสงค์ของการปรับปรุงระบบ (Problem Statement)</h2>
+    <p>ในการประยุกต์ใช้งานระบบอ่านบาร์โค้ด 1 มิติร่วมกับภาพถ่ายจากกล้องสมาร์ตโฟนในสภาพแวดล้อมจริง ระบบอ้างอิงพื้นฐาน (Baseline) ที่อาศัย Single-Scale Sobel ร่วมกับ Otsu Thresholding แบบเส้นสแกนเดี่ยวยังมีข้อจำกัด 3 ประการหลัก ดังนี้:</p>
     <ul>
-      <li><strong>ความเร็วต่ำบนภาพความละเอียดสูง (9MP Latency):</strong> การคำนวณ Gradient, Morphological Closing และ Connected Components บนภาพขนาด <code>2252×4000</code> px โดยตรงใช้เวลา 436–475 ms ต่อภาพ และมากกว่า 600 ms เมื่อรวมการหมุนค้นหาหลายมุม</li>
-      <li><strong>ข้อจำกัดของชุดข้อมูลเดิมและ Noise บนภาพจริง:</strong> ภาพถ่ายจริงจากกล้อง <strong>Samsung Galaxy S25 Ultra</strong> มักมีมุมหมุน 90° (แนวตั้ง), มุมเอียง 45°, พื้นผิวโค้ง (กระป๋อง/ขวด), เงาสะท้อน และสัญญาณรบกวน ISO ซึ่งทำให้การทำ 2D Gaussian/Median blur แบบทั่วไปทำลายความคมชัดของแท่งบาร์ขนาด 1 module (<code>1T</code>) จนอ่านไม่ได้</li>
-      <li><strong>การทนทานต่อความเสียหายของเส้นบาร์โค้ด (Missing 1–4 Bars):</strong> รอยขาด รอยขีดข่วน หรือแสงสะท้อนที่ทำลายเส้นบาร์ 1–4 เส้น หรือทำลายขอบ Start/End Guard (<code>101</code>) ทำให้ตัวถอดรหัสแบบ Exact LUT ล้มเหลวทันที</li>
+      <li><strong>ภาระการคำนวณบนภาพความละเอียดสูง (9MP Latency):</strong> การคำนวณเกรเดียนต์ การดำเนินการทางสัณฐานวิทยา (Morphological Operations) และการแยกองค์ประกอบเชื่อมต่อบนภาพขนาด <code>2252×4000</code> px โดยตรงใช้เวลาประมวลผล {sp_min_ms:.0f}–{sp_max_ms:.0f} ms ต่อภาพ (เฉลี่ย {sp['mean_no_coarse_ms']:.1f} ms) ซึ่งยังไม่เหมาะสมต่อการใช้งานเชิงโต้ตอบ</li>
+      <li><strong>ผลกระทบของสัญญาณรบกวนและความเอียงในภาพถ่ายจริง:</strong> ภาพถ่ายจากกล้อง <strong>Samsung Galaxy S25 Ultra</strong> มักพบการวางตัวของบาร์โค้ดในแนวตั้ง (90°) มุมเอียง (±45°) พื้นผิวโค้ง แสงสะท้อน และสัญญาณรบกวน ISO ซึ่งการใช้ตัวกรองค่าเฉลี่ยหรือ Gaussian แบบ 2 มิติจะลดทอนความคมชัดของแท่งบาร์ขนาด 1 module (<code>1T</code>) จนไม่สามารถถอดรหัสได้</li>
+      <li><strong>ความเสียหายของเส้นบาร์โค้ด (Missing 1–4 Bars):</strong> รอยขีดข่วนหรือรอยฉีกขาดที่ทำลายเส้นบาร์จำนวน 1–4 เส้น หรือทำลายส่วนขอบ Start/End Guard (<code>101</code>) ส่งผลให้การเทียบแม่แบบบิตโดยตรง (Exact LUT) ไม่สามารถดำเนินต่อได้</li>
     </ul>
 
-    <h2>2. ชุดข้อมูลฐานภาพถ่ายจริง (Option B Real-Centric Dataset, 50 Images)</h2>
-    <p>เราสร้างชุดข้อมูล <strong>Option B (100% Real-Photo Derived)</strong> จำนวน 50 ภาพ โดยใช้ภาพถ่ายจริง 16 ภาพเป็นฐานหลัก (รวมภาพจาก Samsung Galaxy S25 Ultra 13 ภาพ) และสร้างภาพความเสื่อมสภาพเชิงกายภาพบน <strong>1:1 Native-Resolution Crop (<code>1040×1040</code> px)</strong> เพื่อไม่ให้บาร์โค้ดหดตัวต่ำกว่าเกณฑ์ Nyquist (&lt;1 px/module) พร้อมแบ่งแยกชุดข้อมูลอย่างเคร่งครัดเพื่อป้องกัน Data Leakage: <strong>Dev Split = {od['total']} ภาพ</strong> (สำหรับปรับจูนพารามิเตอร์) และ <strong>Held-out Test Split = {ot['total']} ภาพ</strong> (สำหรับวัดผลขั้นสุดท้ายเท่านั้น)</p>
+    <h2>2. ชุดข้อมูลฐานภาพถ่ายจริงและเกณฑ์การแบ่งข้อมูล (Real-Centric Dataset, 50 Images)</h2>
+    <p>คณะผู้จัดทำได้รวบรวมชุดข้อมูลทดสอบจำนวน 50 ภาพ โดยใช้ภาพถ่ายสินค้าจริงจำนวน 16 ภาพ (ถ่ายด้วย Samsung Galaxy S25 Ultra และกล้องมือถือของทีมงาน) เป็นฐานหลัก และสร้างภาพจำลองความเสื่อมสภาพเชิงกายภาพเพิ่มเติมจำนวน 34 ภาพบนพื้นที่ภาพขนาด <strong>1:1 Native-Resolution Crop (<code>1040×1040</code> px)</strong> เพื่อรักษาระดับความกว้างโมดูลให้สูงกว่าเกณฑ์ Nyquist (&gt; 1 px/module) พร้อมแบ่งแยกชุดข้อมูลเป็น 2 ส่วนอย่างชัดเจนเพื่อป้องกัน Data Leakage ได้แก่ <strong>ชุดปรับแต่งพารามิเตอร์ (Dev Split) จำนวน {od['total']} ภาพ</strong> และ <strong>ชุดทดสอบอิสระ (Held-out Test Split) จำนวน {ot['total']} ภาพ</strong></p>
 
     <div class="fig">
-      <img src="{imgs['grid']}" alt="2x3 Real Dataset Samples" style="max-height: 55mm;">
-      <div class="fig-cap">รูปที่ 1: ตัวอย่างภาพในชุดข้อมูล Option B — แถวบน: ภาพถ่ายจริง 100% จาก S25 Ultra (มุมตั้ง 90°, พื้นหลังรก, พื้นมืด); แถวล่าง: ภาพจริงที่ผ่านสัญญาณรบกวนหนัก (σ=70), รอยขาดแนวตั้ง 3 เส้น และแสงสะท้อนเฉียง</div>
+      <img src="{imgs['grid']}" alt="2x3 Real Dataset Samples" style="max-height: 45mm;">
+      <div class="fig-cap">รูปที่ 1: ตัวอย่างภาพในชุดข้อมูล 50 ภาพ — แถวบน: ภาพถ่ายจริงจากกล้อง S25 Ultra (แนวตั้ง 90°, พื้นหลังซับซ้อน, พื้นหลังสีเข้ม); แถวล่าง: ภาพความเสื่อมสภาพระดับพิกเซลจริง (สัญญาณรบกวน Gaussian σ=70, รอยขาดแนวตั้ง 3 เส้น และแสงสะท้อน)</div>
     </div>
   </div>
   <div class="page-foot">
@@ -1242,27 +1257,27 @@ def build_report_html(data: dict, imgs: dict) -> str:
       </tr>
     </table>
 
-    <h2>3. ระเบียบวิธีวิจัย: สถาปัตยกรรม Classical DIP 5 ขั้นตอน (Zero AI/DL)</h2>
+    <h2>3. ระเบียบวิธีดำเนินงาน: การประมวลผลภาพดิจิทัลเชิงคลาสสิก 5 ขั้นตอน</h2>
 
     <h3>Stage 1: Coarse-to-Fine Scale Localization &amp; MAD Noise Guard</h3>
-    <p>เพื่อแก้ปัญหาความเร็วบนภาพ 9MP (<code>2252×4000</code> = 9,008,000 พิกเซล) ระบบทำการย่อภาพสำหรับการค้นหาตำแหน่ง (Localization Scale) ให้ด้านยาวสุดไม่เกิน <code>max_loc_dim = 1100 px</code> (ลดจำนวนพิกเซลลง <strong>~13×</strong>) จากนั้นจึงคำนวณ Bounding Box กลับไปยังพิกัดภาพต้นฉบับและครอบภาพความละเอียดเต็ม (Full-Resolution Crop) มาใช้ถอดรหัส ช่วยรักษาขอบแท่งบาร์ขนาด 1 module ให้คมชัดสมบูรณ์ นอกจากนี้ยังประเมินระดับสัญญาณรบกวนแบบ Impulse อัตโนมัติด้วย Median Absolute Deviation (MAD) ของตัวกรอง Laplacian เพื่อสลับใช้ Median 3×3 เฉพาะเมื่อตรวจพบ Salt &amp; Pepper หนัก</p>
+    <p>เพื่อลดเวลาประมวลผลบนภาพความละเอียด 9MP (<code>2252×4000</code> = 9,008,000 พิกเซล) ระบบจะย่อขนาดภาพสำหรับขั้นตอนการค้นหาตำแหน่งให้ด้านยาวสุดไม่เกิน <code>max_loc_dim = 1100 px</code> (ลดจำนวนพิกเซลลงประมาณ <strong>13 เท่า</strong>) จากนั้นนำพิกัดกรอบขอบเขตที่พบไปคำนวณย้อนกลับเพื่อครอบตัดภาพจากต้นฉบับความละเอียดเต็ม (Full-Resolution Crop) สำหรับใช้ถอดรหัส ช่วยให้ขอบแท่งบาร์ขนาด 1 module ยังคงความคมชัดสูงสุด นอกจากนี้ ระบบยังประเมินระดับสัญญาณรบกวนแบบ Impulse ด้วยค่า Median Absolute Deviation (MAD) ของตัวกรอง Laplacian เพื่อสลับใช้ตัวกรอง Median 3×3 เฉพาะกรณีที่ตรวจพบ Salt &amp; Pepper รุนแรง</p>
 
     <h3>Stage 2: Rotation-Invariant Structure Tensor Localization (0°–360°)</h3>
-    <p>แทนที่จะใช้ตัวกรอง <code>|Gx| - |Gy|</code> ซึ่งตรวจจับได้เฉพาะบาร์โค้ดแนวนอน 0° เราคำนวณ <strong>Structure Tensor</strong> ของภาพที่ปรับความเปรียบต่างด้วย CLAHE ภายในหน้าต่าง Gaussian σ<sub>w</sub>:</p>
+    <p>แทนที่จะใช้ผลต่างเกรเดียนต์ <code>|Gx| − |Gy|</code> ซึ่งตอบสนองเฉพาะบาร์โค้ดแนวนอน 0° ระบบคำนวณ <strong>Structure Tensor</strong> บนภาพที่ปรับสมดุลความเปรียบต่างด้วย CLAHE ภายในหน้าต่าง Gaussian σ<sub>w</sub> ดังสมการ:</p>
     <div class="math-box">
       <strong>Structure Tensor Coherency &amp; Orientation:</strong><br>
-      ให้ <code>J_xx = G_σ * (Gx²)</code>, <code>J_yy = G_σ * (Gy²)</code>, <code>J_xy = G_σ * (Gx·Gy)</code><br>
-      • <strong>Directional Gradient Coherence:</strong> <code>C(x,y) = √((J_xx − J_yy)² + 4·J_xy²)</code> (มีค่าสูงสำหรับแถบขนาน 1 มิติทุกมุม 0°–360° และมีค่าต่ำสำหรับ QR Code 2 มิติที่มีแรงตั้งฉากสมดุล)<br>
-      • <strong>Anisotropy Score (แยก 1D vs QR/Text):</strong> <code>A = √((J_xx−J_yy)² + 4J_xy²) / (J_xx + J_yy + ε)</code><br>
-      • <strong>Sobel Directional Fallback:</strong> เมื่อบาร์โค้ดมีรอยขาดกว้างแนวตั้งจนแบ่งก้อน Tensor เป็น 2 ซีก (เช่น ขาด 3–4 เส้น) ระบบเปิดใช้ Directional Sobel Closure ทั้งแกน 0° และ 90° อัตโนมัติเพื่อเชื่อมต่อซีกซ้ายและขวาเข้าด้วยกัน
+      กำหนดให้ <code>J_xx = G_σ * (Gx²)</code>, <code>J_yy = G_σ * (Gy²)</code>, <code>J_xy = G_σ * (Gx·Gy)</code><br>
+      • <strong>Directional Gradient Coherence:</strong> <code>C(x,y) = √((J_xx − J_yy)² + 4·J_xy²)</code> มีค่าสูงในบริเวณแถบเส้นขนาน 1 มิติทุกมุม 0°–360° และมีค่าต่ำในโครงสร้าง 2 มิติ (เช่น QR Code)<br>
+      • <strong>Anisotropy Score (จำแนก 1D vs 2D):</strong> <code>A = √((J_xx−J_yy)² + 4J_xy²) / (J_xx + J_yy + ε)</code><br>
+      • <strong>Sobel Directional Fallback:</strong> ในกรณีที่บาร์โค้ดมีรอยฉีกขาดแนวตั้งขนาดใหญ่จนกลุ่ม Structure Tensor แยกออกเป็นสองส่วน ระบบจะเรียกใช้ Directional Sobel Closure ทั้งแกน 0° และ 90° เพื่อเชื่อมบริเวณบาร์โค้ดซ้ายและขวาเข้าด้วยกัน
     </div>
 
     <h3>Stage 3: Dominant Bar-Normal Alignment &amp; Fine Hough Deskewing</h3>
-    <p>จากมุมเฉลี่ยของ Structure Tensor ใน ROI: <code>θ = 0.5 · atan2(2·J_xy, J_xx − J_yy)</code> ระบบทำการหมุนภาพความละเอียดเต็มแบบหยาบ (Coarse 0°–360° Alignment) ให้แถบบาร์ตั้งตรงในแนวตั้ง จากนั้นตรวจจับมุมเอียงละเอียด (±18°) ด้วย Canny Edge + Standard Hough Line Transform เพื่อปรับให้ทุกเส้น Scanline ตั้งฉากกับแถบบาร์โค้ด ตัดขอบพื้นหลังและ Guard หนาส่วนเกินออกด้วย Margin-Trimming</p>
+    <p>จากมุมเฉลี่ยของ Structure Tensor ภายใน ROI: <code>θ = 0.5 · atan2(2·J_xy, J_xx − J_yy)</code> ระบบทำการหมุนภาพความละเอียดเต็มในระดับหยาบ (Coarse Alignment 0°–360°) เพื่อให้แถบบาร์ตั้งฉากกับแนวสแกน จากนั้นตรวจจับและปรับแก้มุมเอียงละเอียด (±18°) ด้วยขั้นตอนวิธี Canny Edge ร่วมกับ Standard Hough Line Transform และตัดส่วนเกินบริเวณขอบด้วย Margin-Trimming</p>
 
     <div class="math-box">
-      <strong>เหตุใด Coarse-to-Fine จึงเร็วขึ้น 8.5× โดยไม่เสียความแม่นยำ?</strong><br>
-      งานคลาสสิกที่มีต้นทุนสูง (CLAHE, Sobel, Structure Tensor 3 ช่อง, Morphological Closing <code>(3,21)</code> และ CCA) ถูกรันบนภาพย่อ <code>1100 px</code> ในขณะที่ Stages 3–5 ทำงานเฉพาะบน ROI ขนาดเล็ก (~300×150 px) จากภาพต้นฉบับ 9MP จึงได้ทั้งความเร็วระดับ Real-time และความละเอียดระดับ Sub-pixel พร้อมกัน
+      <strong>เหตุผลเชิงประสิทธิภาพของสถาปัตยกรรม Coarse-to-Fine ({sp['speedup_x']:.1f}× Speedup):</strong><br>
+      การดำเนินการที่มีความซับซ้อนเชิงพื้นที่สูง (CLAHE, Sobel, Structure Tensor 3 ช่อง, Morphological Closing <code>(3,21)</code> และ CCA) จะถูกประมวลผลบนภาพย่อขนาด <code>1100 px</code> ในขณะที่ขั้นตอน Stages 3–5 ทำงานเฉพาะบน ROI ขนาดเล็ก (~300×150 px) ที่ครอบตัดมาจากภาพต้นฉบับ 9MP จึงได้ทั้งความเร็วและความละเอียดระดับ Sub-pixel ควบคู่กัน
     </div>
   </div>
   <div class="page-foot">
@@ -1277,19 +1292,19 @@ def build_report_html(data: dict, imgs: dict) -> str:
     <h2>3.1 Stage 4–5: การลด Noise เฉพาะแนวตั้งและการกู้คืนบาร์โค้ดขาด 3 ระดับ</h2>
 
     <h3>Stage 4: Anisotropic Vertical-Only Denoising &amp; 21-Line Order-Statistic Fusion</h3>
-    <p>บาร์โค้ด 1 มิติมีความถี่เชิงพื้นที่สูงในแกนแนวนอน (X) แต่มีความซ้ำซ้อนสูงในแกนแนวตั้ง (Y) การใช้ Gaussian Blur แบบ 2D จะทำให้แท่งสีดำขนาด <code>1T</code> เบลอผสมกับช่องว่างสีขาวข้างเคียง ดังนั้นเราจึงออกแบบตัวกรองแบบ <strong>Anisotropic Vertical-Only Box/Median Strip (Kernel <code>1 × k_v</code>)</strong> ที่เกลี่ยสัญญาณเฉพาะตามแนวตั้งเท่านั้น ทำให้สามารถลด Gaussian noise ได้ถึง σ=60 และกำจัดรอยขาดเฉียงได้โดยแท่ง <code>1T</code> ในแกน X ไม่เบลอเลย จากนั้นสกัดเส้นสแกนขนาน 21 เส้น (ช่วง 15%–85% ของความสูงบาร์โค้ด) และสร้างโปรไฟล์รวม 3 ชุด ได้แก่ <code>fused_median (50%)</code>, <code>fused_dark (25% percentile)</code> และ <code>fused_bright (75% percentile)</code> พร้อม Adaptive Background Thresholding</p>
+    <p>บาร์โค้ด 1 มิติมีรายละเอียดเชิงความถี่สูงในแกนแนวนอน (X) แต่มีข้อมูลซ้ำซ้อนสม่ำเสมอตามแกนแนวตั้ง (Y) การใช้ตัวกรอง 2 มิติทั่วไปจะทำให้แท่งสีดำขนาด <code>1T</code> พร่ามัวกลืนกับช่องว่างข้างเคียง คณะผู้จัดทำจึงออกแบบตัวกรองแบบ <strong>Anisotropic Vertical-Only Strip (Kernel <code>1 × k_v</code>)</strong> ที่ลดทอนสัญญาณรบกวนเฉพาะตามแกนตั้งเท่านั้น ทำให้สามารถลดทอน Gaussian noise (สูงสุด σ = 60) และรอยขาดแนวเฉียงได้โดยไม่กระทบต่อความคมชัดของขอบแท่งบาร์ จากนั้นสกัดเส้นสแกนขนาน 21 เส้น (15%–85% ของความสูง) และสร้างโปรไฟล์รวมเชิงอันดับ (Order-Statistic Profiles) 3 ชุด ได้แก่ <code>fused_median (50%)</code>, <code>fused_dark (25%)</code> และ <code>fused_bright (75%)</code> ร่วมกับ Adaptive Background Thresholding</p>
 
-    <h3>Stage 5: Vectorized LUT Decoding &amp; 3-Tier Algebraic Broken Barcode Recovery</h3>
-    <p>เปลี่ยนแถวสแกนเป็นบิต 95 โมดูลด้วย Run-Length Vector Normalization (<code>95 × width</code>) พร้อม 7-bit Lookup Table ความเร็ว O(1) และเมื่อการถอดรหัสมาตรฐานไม่ผ่าน (เช่น กรณีเส้นบาร์ขาด 1–4 เส้น) ระบบจะทำงานตามลำดับ 3 ระดับ:</p>
+    <h3>Stage 5: Vectorized LUT Decoding &amp; 3-Tier Algebraic Barcode Recovery</h3>
+    <p>แปลงสัญญาณ 1 มิติเป็นรหัส 95 บิตด้วย Run-Length Vector Normalization และถอดรหัสผ่านตาราง 7-bit Lookup Table ความซับซ้อน O(1) หากการถอดรหัสมาตรฐานไม่สำเร็จ ระบบจะดำเนินกระบวนการกู้คืน 3 ระดับตามลำดับ:</p>
     <ul>
-      <li><strong>Tier 1 — Multi-Scanline Consensus &amp; Order-Statistic Fusion:</strong> รวมข้อมูลแถวที่ดีเหนือและใต้รอยขาดเข้าด้วยกัน ใช้ได้ผลทันทีกับรอยขีดข่วนแนวเฉียง (<code>rbroken_05/06</code>) และรอยขาดความสูงบางส่วน (<code>rbroken_08/09</code>)</li>
-      <li><strong>Tier 2 — Center-Guard <code>01010</code> Matched Filter Anchor:</strong> เมื่อขอบ Start Guard (<code>101</code>) หรือ End Guard (<code>101</code>) ถูกทำลายจนหา Span ไม่เจอ ระบบใช้ตัวกรอง <code>01010</code> หาจุดกึ่งกลางบาร์โค้ดและคำนวณระยะพิกเซลต่อโมดูล <code>u_hat</code> จากฝั่งที่สมบูรณ์ไปฉายหาขอบอีกฝั่งแทน</li>
-      <li><strong>Tier 3 — Algebraic Modulo-10 Erasure Recovery:</strong> สำหรับรอยขาดทะลุแนวตั้งที่ทำลายหลักตัวเลขไป 1 หลัก (เช่น <code>rbroken_03_3bar_vert</code>) สมการ Checksum ของ EAN-13 กำหนดว่า <code>Σ<sub>i=1</sub><sup>13</sup> w<sub>i</sub> · d<sub>i</sub> ≡ 0 (mod 10)</code> โดยน้ำหนัก <code>w<sub>i</sub> ∈ {{1, 3}}</code> เนื่องจาก <code>gcd(1, 10) = gcd(3, 10) = 1</code> จึงมีตัวผกผันการคูณใน mod 10 เสมอ (<code>3⁻¹ ≡ 7 (mod 10)</code>) ทำให้สามารถแก้สมการหาหลักที่หายไปได้คำตอบเดียวโดยตรง ภายใต้เงื่อนไข <strong>Physical White-Tear Contradiction Guard</strong> (ห้ามทายช่องขาวล้วนที่มีแท่งหมึกจริงหลงเหลือขัดแย้งกับแม่แบบ) และจำกัดเฉพาะ Region ที่ผ่าน Primary Alignment เพื่อรับประกัน <strong>0 False Positives</strong></li>
+      <li><strong>Tier 1 — Multi-Scanline Consensus &amp; Order-Statistic Fusion:</strong> ผสานข้อมูลจากแถวสแกนที่สมบูรณ์เหนือและใต้รอยเสียหาย ใช้แก้ไขกรณีรอยขีดข่วนแนวเฉียง (<code>rbroken_05/06</code>) และรอยขาดความสูงบางส่วน (<code>rbroken_08/09</code>)</li>
+      <li><strong>Tier 2 — Center-Guard <code>01010</code> Matched Filter Anchor:</strong> เมื่อขอบ Start Guard หรือ End Guard (<code>101</code>) เสียหายจนไม่สามารถระบุขอบเขตบาร์โค้ดได้ ระบบใช้ Matched Filter ตรวจจับ Center Guard (<code>01010</code>) และประมาณค่าความกว้างโมดูลจากฝั่งที่สมบูรณ์เพื่อฉายพิกัดไปยังอีกฝั่งหนึ่ง</li>
+      <li><strong>Tier 3 — Algebraic Modulo-10 Erasure Recovery:</strong> สำหรับความเสียหายแนวตั้งที่ทำลายตัวเลขไป 1 หลัก (เช่น <code>rbroken_03_3bar_vert</code>) อาศัยเงื่อนไขผลรวมตรวจสอบของมาตรฐาน EAN-13: <code>Σ<sub>i=1</sub><sup>13</sup> w<sub>i</sub> · d<sub>i</sub> ≡ 0 (mod 10)</code> โดยน้ำหนัก <code>w<sub>i</sub> ∈ {{1, 3}}</code> เนื่องจาก <code>gcd(1, 10) = gcd(3, 10) = 1</code> จึงมีตัวผกผันการคูณในมอดุโล 10 เสมอ (<code>3⁻¹ ≡ 7 (mod 10)</code>) สามารถคำนวณหาหลักที่สูญหายได้เพียงคำตอบเดียว ทั้งนี้ได้เพิ่มเงื่อนไข <strong>Physical White-Tear Contradiction Guard</strong> และจำกัดการทำงานเฉพาะบริเวณที่ผ่าน Primary Alignment เพื่อป้องกันการเกิด False Positive (0 FP)</li>
     </ul>
 
     <div class="fig">
-      <img src="{imgs['steps']}" alt="Step-by-Step Pipeline Diagram" style="max-height: 92mm;">
-      <div class="fig-cap">รูปที่ 2: การทำงานทีละขั้นตอนบนภาพเดียวกัน (<code>rbroken_03_3bar_vert</code> — ภาพจริง S25 Ultra ที่ถูกลบ 3 เส้นแนวตั้ง): (1) Coarse-to-Fine Bounding Box, (2) Structure Tensor Coherency, (3) Morph + CCA, (4) 0°–360° Align + Hough Deskew, (5) 21 Scanlines + Vertical Denoise, (6) 1D Adaptive Signal และการแก้สมการ Mod-10 กู้คืนหลักที่ 3 ได้รหัส <strong>8854060607011</strong></div>
+      <img src="{imgs['steps']}" alt="Step-by-Step Pipeline Diagram" style="max-height: 90mm;">
+      <div class="fig-cap">รูปที่ 2: ผลลัพธ์แต่ละขั้นตอนบนภาพถ่ายจริงเดียวกัน (<code>rbroken_03_3bar_vert</code> ซึ่งเส้นบาร์ขาด 3 เส้น): (1) กรอบ Coarse-to-Fine, (2) แผนภาพ Structure Tensor Coherency, (3) ผลลัพธ์ Morphological + CCA, (4) การปรับแก้มุมเอียง Hough, (5) เส้นสแกน 21 เส้นหลังลด Noise แนวตั้ง และ (6) สัญญาณ 1 มิติพร้อมผลถอดรหัส <strong>8854060607011</strong></div>
     </div>
   </div>
   <div class="page-foot">
@@ -1356,9 +1371,9 @@ def build_report_html(data: dict, imgs: dict) -> str:
         <td><strong>{ot['mean_ms']:.1f} / {ot['median_ms']:.1f} ms</strong></td>
       </tr>
     </table>
-    <p style="font-size: 8.4pt; color: #475569;"><em>*หมายเหตุ: Baseline มีเวลาเฉลี่ย 60.6 ms เนื่องจากล้มเหลวตั้งแต่ด่าน Localization และหยุดทำงานเร็ว (Early-reject) ใน 85.7% ของภาพ Test ขณะที่การวัดความเร็วที่ยุติธรรมแบบ Apples-to-Apples บนภาพ S25 Ultra 9MP แสดงในตาราง Speed Ablation ด้านล่าง</em></p>
+    <p style="font-size: 8.4pt; color: #475569;"><em>*หมายเหตุ: ค่าเวลาเฉลี่ยของ Baseline ({bt['mean_ms']:.1f} ms) เกิดจากการปฏิเสธภาพอย่างรวดเร็วตั้งแต่ขั้นตอน Localization ใน 85.7% ของชุดทดสอบ สำหรับการเปรียบเทียบความเร็วในสภาวะเดียวกันบนภาพ 9MP แสดงในตารางที่ 4.1 ด้านล่าง</em></p>
 
-    <h2>4.1 การทดสอบลดเวลาประมวลผลบนภาพถ่าย 9MP (Coarse-to-Fine Speed Ablation)</h2>
+    <h2>4.1 การเปรียบเทียบเวลาประมวลผลบนภาพความละเอียด 9MP (Coarse-to-Fine Speed Ablation)</h2>
     <table>
       <tr>
         <th class="left">ภาพถ่ายจริงจาก Samsung S25 Ultra</th>
@@ -1405,27 +1420,27 @@ def build_report_html(data: dict, imgs: dict) -> str:
 <!-- PAGE 5 -->
 <section class="page">
   <div class="content">
-    <h2>4.3 การทดสอบพารามิเตอร์แบบควบคุม (Controlled Parameter Studies)</h2>
-    <p>เพื่อพิสูจน์ขอบเขตความสามารถเชิงปริมาณนอกเหนือจากชุด Test เราทดสอบภาพถ่ายจริง 4 ภาพฐานภายใต้การปรับค่าระดับความเสียหายทีละขั้น: (A) ลบเส้นบาร์โค้ดแนวตั้งเพิ่มจาก 0 ถึง 5 เส้น และ (B) เพิ่ม Gaussian Noise ตั้งแต่ σ=0 ถึง σ=80 ผลลัพธ์ดังแสดงในรูปที่ 3:</p>
+    <h2>4.3 การศึกษาพารามิเตอร์แบบควบคุม (Controlled Parameter Studies)</h2>
+    <p>เพื่อประเมินขีดจำกัดความทนทานของระบบอย่างเป็นระบบ คณะผู้จัดทำได้ทดสอบภาพฐานจำนวน 4 ภาพ ภายใต้การปรับระดับความเสียหายทีละขั้น ได้แก่ (A) การตัดเส้นบาร์โค้ดแนวตั้ง 0–5 เส้น และ (B) การเพิ่มสัญญาณรบกวน Gaussian Noise ระดับ σ = 0 ถึง 80 ดังแสดงในรูปที่ 3:</p>
     <ul>
-      <li><strong>Sweep A — Broken Bars (0–5 เส้น):</strong> Baseline ตกเหลือ <strong>0% ทันทีที่ขาด 1 เส้น</strong> (<code>{sb['baseline_acc']}</code>) ขณะที่ Ours ทำได้ <strong>100%, 75%, 75%, 50%, 25%, 0%</strong> ตามลำดับ และเริ่มแตะขีดจำกัดเมื่อขาด ≥5 เส้น (ข้ามหลายหลักพร้อมกัน)</li>
-      <li><strong>Sweep B — Gaussian Noise (σ=0..80):</strong> Baseline ได้เพียง <code>{sn['baseline_acc']}</code> ขณะที่ Ours รักษาความแม่นยำ <strong>100% → 75% (σ=20) → 25% (σ=40–60)</strong> ด้วย Vertical-Only Blur และ Adaptive Thresholding</li>
+      <li><strong>Sweep A — การสูญเสียเส้นบาร์โค้ด (0–5 เส้น):</strong> ระบบ Baseline ลดลงเป็น <strong>0.0% เมื่อขาดตั้งแต่ 1 เส้นขึ้นไป</strong> (<code>{sb['baseline_acc']}</code>) ในขณะที่ระบบที่นำเสนอสามารถรักษาความถูกต้องได้ที่ <strong>100.0%, 75.0%, 75.0%, 50.0%, 25.0% และ 0.0%</strong> ตามลำดับ และแตะขีดจำกัดเมื่อขาด ≥ 5 เส้นซึ่งกระทบตัวเลขหลายหลักพร้อมกัน</li>
+      <li><strong>Sweep B — สัญญาณรบกวน Gaussian Noise (σ = 0..80):</strong> ระบบ Baseline ได้ความถูกต้องเพียง <code>{sn['baseline_acc']}</code> ขณะที่ระบบที่นำเสนอคงความแม่นยำ <strong>100.0% → 75.0% (σ=20) → 25.0% (σ=40–60)</strong> จากการกรองเฉพาะแนวตั้งและ Adaptive Thresholding</li>
     </ul>
 
     <div class="fig">
-      <img src="{imgs['study']}" alt="Parameter Studies" style="max-height: 53mm;">
-      <div class="fig-cap">รูปที่ 3: กราฟ Parameter Studies เปรียบเทียบ Baseline กับ Ours เมื่อเพิ่มจำนวนเส้นที่ขาด (ซ้าย) และเพิ่มสัญญาณรบกวน Gaussian Noise σ (ขวา)</div>
+      <img src="{imgs['study']}" alt="Parameter Studies" style="max-height: 45mm;">
+      <div class="fig-cap">รูปที่ 3: กราฟเปรียบเทียบประสิทธิภาพเมื่อเพิ่มจำนวนเส้นบาร์โค้ดที่ขาดหาย (ซ้าย) และเพิ่มระดับสัญญาณรบกวน Gaussian Noise σ (ขวา)</div>
     </div>
 
-    <h2>5. การวิเคราะห์กรณีล้มเหลวและข้อจำกัด (Failure Case Analysis)</h2>
-    <p>ในชุดข้อมูล 50 ภาพ เรากำหนดชุด Failure Cases จำนวน 7 ภาพ (3 ภาพถ่ายจริงที่ล้มเหลว + 4 ภาพวิกฤตสังเคราะห์) เพื่อตรวจสอบความซื่อสัตย์ของระบบ (Strict Rejection): <strong>ทุกภาพในหมวดนี้ถูกปฏิเสธอย่างถูกต้อง (Predicted = Rejected, False Positives = 0)</strong></p>
+    <h2>5. การวิเคราะห์กรณีที่ไม่สามารถถอดรหัสได้ (Failure Case Analysis)</h2>
+    <p>ในชุดข้อมูล 50 ภาพ ได้กำหนดกรณีศึกษาวิกฤต (Failure Cases) จำนวน 7 ภาพ (ภาพถ่ายจริง 3 ภาพ และภาพจำลองความเสื่อมสภาพขั้นรุนแรง 4 ภาพ) เพื่อตรวจสอบกลไกการปฏิเสธอย่างปลอดภัยของระบบ ผลปรากฏว่า<strong>ทั้ง 7 ภาพถูกปฏิเสธอย่างถูกต้อง (Rejected, False Positives = 0)</strong></p>
 
     <div class="fig">
-      <img src="{imgs['failures']}" alt="3 Actual Real-World Failures" style="max-height: 41mm;">
-      <div class="fig-cap">รูปที่ 4: ตัวอย่างภาพถ่ายจริง 3 ภาพที่ไม่ผ่าน พร้อมระบุ Stage และสาเหตุความล้มเหลวเชิงคลาสสิกอย่างชัดเจน</div>
+      <img src="{imgs['failures']}" alt="3 Actual Real-World Failures" style="max-height: 36mm;">
+      <div class="fig-cap">รูปที่ 4: ตัวอย่างภาพถ่ายจริง 3 กรณีที่ไม่สามารถถอดรหัสได้ พร้อมระบุขั้นตอนที่ล้มเหลวและสถานะการปฏิเสธที่ปลอดภัย</div>
     </div>
 
-    <table style="font-size: 7.9pt;">
+    <table style="font-size: 7.7pt;">
       <tr>
         <th class="left">ไฟล์ Failure Case</th>
         <th>Split</th>
@@ -1446,51 +1461,51 @@ def build_report_html(data: dict, imgs: dict) -> str:
 <!-- PAGE 6 -->
 <section class="page">
   <div class="content">
-    <h2>5.1 ตารางสรุปรูปแบบความล้มเหลวและการแก้ไขเชิงวิศวกรรม (F1–F4 Engineering Matrix)</h2>
+    <h2>5.1 ตารางสรุปรูปแบบข้อจำกัดและแนวทางการแก้ไขเชิงวิศวกรรม</h2>
     <table>
       <tr>
-        <th class="left">Failure Mode</th>
-        <th class="left">อาการที่พบ</th>
+        <th class="left">รูปแบบข้อจำกัด</th>
+        <th class="left">ลักษณะปัญหาที่พบ</th>
         <th class="left">สาเหตุหลัก (Root Cause)</th>
-        <th class="left">การแก้ไขแบบ Classical DIP &amp; ข้อจำกัดที่เหลือ</th>
+        <th class="left">แนวทางแก้ไขเชิงคลาสสิกและผลลัพธ์</th>
       </tr>
       <tr>
-        <td class="left"><strong>F1: Guard &amp; Partial Wipe</strong></td>
-        <td class="left">ขอบ Start/End เสียหาย ทำให้สกัด 95 โมดูลผิดพลาด</td>
-        <td class="left">ตัวถอดรหัสเดิมอ้างอิงเฉพาะขอบนอกซ้าย-ขวา (<code>101</code>)</td>
-        <td class="left">ใช้ Center-Guard <code>01010</code> Matched Filter + Projection (ผ่าน <code>rbroken_11/12</code>)</td>
+        <td class="left"><strong>กรณีที่ 1: Guard เสียหาย</strong></td>
+        <td class="left">ส่วนขอบ Start/End Guard ขาดหาย ทำให้สกัด 95 โมดูลคลาดเคลื่อน</td>
+        <td class="left">ตัวถอดรหัสเดิมอ้างอิงเฉพาะขอบนอกซ้ายและขวา (<code>101</code>)</td>
+        <td class="left">ใช้ Center-Guard <code>01010</code> Matched Filter ร่วมกับ Projection (ผ่าน <code>rbroken_11/12</code>)</td>
       </tr>
       <tr>
-        <td class="left"><strong>F2: 45° / 90° Orientation</strong></td>
-        <td class="left">บาร์โค้ดแนวตั้งหรือทแยงไม่ถูกล้อมกรอบ</td>
-        <td class="left"><code>|Gx|-|Gy|</code> สูญเสียสัญญาณที่มุม 45° และเป็นลบที่ 90°</td>
-        <td class="left">ใช้ Structure Tensor Coherency 360° (ผ่าน <strong>8/8 = 100%</strong> ในหมวด 04)</td>
+        <td class="left"><strong>กรณีที่ 2: มุมเอียง 45° / 90°</strong></td>
+        <td class="left">บาร์โค้ดในแนวตั้งหรือแนวทแยงไม่ถูกล้อมกรอบตำแหน่ง</td>
+        <td class="left">ตัวกรอง <code>|Gx| − |Gy|</code> สูญเสียการตอบสนองที่มุม 45° และ 90°</td>
+        <td class="left">ใช้ Structure Tensor Coherency 360° (ผ่าน <strong>{c4_o}/{c4_n} = 100%</strong> ในหมวด 04)</td>
       </tr>
       <tr>
-        <td class="left"><strong>F3: Heavy Grain &amp; Cuts</strong></td>
-        <td class="left">Gaussian blur 2D ทำให้เส้นเล็ก <code>1T</code> กลืนกัน</td>
-        <td class="left">Kernel แนวนอนผสมขอบขาว-ดำที่ความถี่สูง</td>
+        <td class="left"><strong>กรณีที่ 3: Noise และรอยขาด</strong></td>
+        <td class="left">การกรอง 2 มิติทำให้แท่งบาร์ขนาดเล็ก <code>1T</code> พร่ามัวรวมกัน</td>
+        <td class="left">Kernel แนวนอนเฉลี่ยค่าขอบขาว-ดำที่ความถี่สูง</td>
         <td class="left">ใช้ Vertical-only <code>(1, k_v)</code> + 21-line fusion + Mod-10 (กู้คืน <code>rbroken_03</code>)</td>
       </tr>
       <tr>
-        <td class="left"><strong>F4: Defocus / Severe Break</strong></td>
-        <td class="left">เบลอหนักมาก (σ≥12) หรือขาด ≥5 เส้น / ข้าม 2+ หลัก</td>
-        <td class="left">ข้อมูลความถี่สูงหายถาวรเกินขีดจำกัด Nyquist &amp; Mod-10</td>
-        <td class="left">Contradiction Gate + Primary Checksum ป้องกัน <strong>0 False Positives</strong></td>
+        <td class="left"><strong>กรณีที่ 4: เบลอรุนแรง / ขาด ≥ 5 เส้น</strong></td>
+        <td class="left">ภาพหลุดโฟกัส (σ ≥ 12) หรือขาดหายเกิน 4 เส้น / 2 หลักขึ้นไป</td>
+        <td class="left">ข้อมูลความถี่สูงสูญเสียเกินขีดจำกัด Nyquist และ Modulo-10</td>
+        <td class="left">Contradiction Gate + Primary Checksum ปฏิเสธอย่างปลอดภัย (<strong>0 FP</strong>)</td>
       </tr>
     </table>
 
     <h2>6. ระบบ Web Studio แบบโต้ตอบ (Interactive 5-Stage Web Studio)</h2>
-    <p>นอกเหนือจาก Pipeline และชุดประเมินผล ทีม 007x ได้พัฒนา <code>app.py</code> เพื่อเป็น Web Studio สำหรับสาธิตการทำงานทุกขั้นตอนแบบโต้ตอบที่ <code>http://127.0.0.1:8080</code> โดยผู้ใช้งานสามารถเลือกภาพจากชุดข้อมูล Option B ทั้ง 50 ภาพ หรืออัปโหลดภาพถ่ายจากสมาร์ตโฟนเพื่อตรวจสอบผลลัพธ์ของแต่ละ Stage (Coherency map, Morph mask, Hough deskew angle, 21-scanline intensity plot และ Tier-1/2/3 recovery status) ได้แบบเรียลไทม์</p>
+    <p>นอกจากแกนหลักในการประมวลผลและชุดสคริปต์ประเมินผล คณะผู้จัดทำได้พัฒนา <code>app.py</code> เป็นแอปพลิเคชัน Web Studio สำหรับการสาธิตและการตรวจสอบผลลัพธ์ทีละขั้นตอนผ่านเบราว์เซอร์ที่ <code>http://127.0.0.1:8050</code> โดยสามารถเลือกภาพจากชุดข้อมูลทั้งหมด 50 ภาพ หรืออัปโหลดภาพถ่ายจากสมาร์ตโฟนเพื่อสังเกตผลลัพธ์ในแต่ละขั้นตอน (แผนภาพ Coherency, Morphological Mask, มุม Hough Deskew, กราฟความเข้ม 21 เส้นสแกน และสถานะการกู้คืน Mod-10) ได้อย่างชัดเจน</p>
 
-    <h2>7. สรุปผล แนวทางพัฒนาต่อ และบทบาทสมาชิก (Conclusion &amp; Future Work)</h2>
-    <p><strong>สรุปผล:</strong> ระบบถอดรหัสบาร์โค้ด 1 มิติของ Team 007x พิสูจน์ให้เห็นว่าอัลกอริทึม Classical DIP ที่ออกแบบสอดคล้องกับโครงสร้างเชิงกายภาพของสัญญาณบาร์โค้ด (360° Structure Tensor + Coarse-to-Fine Scale + Anisotropic Vertical Denoise + Algebraic Mod-10 Recovery) สามารถแก้ปัญหาทั้ง 3 ด้านที่ได้รับคำแนะนำจากอาจารย์ได้จริง โดยเพิ่มความแม่นยำบน Held-out Test เป็น <strong>{ot['decoding_acc']:.1f}%</strong> (จาก {bt['decoding_acc']:.1f}%), เร่งความเร็วบนภาพถ่ายจริง 9MP <strong>{sp['speedup_x']:.1f} เท่า</strong> (เหลือเฉลี่ย <strong>{sp['mean_coarse_ms']:.1f} ms</strong>) และมีความน่าเชื่อถือ Checksum Integrity <strong>100.0% (0 False Positives)</strong></p>
-    <p><strong>แนวทางพัฒนาต่อ (Future Work):</strong> (1) เพิ่ม 1D Wiener / Blind Deconvolution ใน Stage 4 เพื่อกู้คืนภาพ Defocus เช่น Skechers shelf tag, (2) เพิ่มตาราง Lookup สำหรับ Code-128 และ EAN-8 ใน Stage 5 เพื่อรองรับป้ายสินค้าหลายมาตรฐาน</p>
+    <h2>7. สรุปผลการดำเนินงาน แนวทางพัฒนาต่อ และหน้าที่รับผิดชอบ</h2>
+    <p><strong>สรุปผลการดำเนินงาน:</strong> ระบบตรวจจับและถอดรหัสบาร์โค้ด 1 มิติของ Team 007x แสดงให้เห็นว่าการออกแบบขั้นตอนวิธีประมวลผลภาพดิจิทัลเชิงคลาสสิกให้สอดคล้องกับโครงสร้างเชิงกายภาพของสัญญาณบาร์โค้ด (360° Structure Tensor, Coarse-to-Fine Scale, Anisotropic Vertical Denoising และ Algebraic Modulo-10 Recovery) สามารถแก้ปัญหาทั้ง 3 ประการหลักได้อย่างมีประสิทธิภาพ โดยยกระดับความถูกต้องบนชุด Held-out Test จาก <strong>{bt['decoding_acc']:.1f}% เป็น {ot['decoding_acc']:.1f}%</strong> ลดเวลาประมวลผลภาพ 9MP ลง <strong>{sp['speedup_x']:.1f} เท่า</strong> (เหลือเฉลี่ย <strong>{sp['mean_coarse_ms']:.1f} ms</strong>) และคงความถูกต้องของ Checksum Integrity ที่ <strong>{ot['checksum_integrity']:.1f}% (0 False Positives)</strong></p>
+    <p><strong>แนวทางพัฒนาต่อ (Future Work):</strong> (1) เพิ่มขั้นตอนวิธี 1D Wiener หรือ Richardson-Lucy Deconvolution ใน Stage 4 เพื่อลดความพร่ามัวจากภาพหลุดโฟกัส และ (2) เพิ่มตารางถอดรหัสมาตรฐาน Code-128 และ EAN-8 ใน Stage 5 เพื่อขยายความสามารถในการรองรับป้ายสินค้าที่หลากหลายยิ่งขึ้น</p>
 
     <table>
-      <tr><th class="left">สมาชิกทีม 007x</th><th>รหัสนักศึกษา</th><th class="left">หน้าที่และความรับผิดชอบหลัก</th></tr>
-      <tr><td class="left">นาย กรณ์ดนัย ป้องสุพรรณ (Korndanai Pongsuparn)</td><td>66080502216</td><td class="left">ออกแบบ Stage 1–3 (Coarse-to-Fine, 360° Structure Tensor, Hough), Option B Real Dataset และ Benchmark Ablation</td></tr>
-      <tr><td class="left">นาย กัมปนาท สวงโท (Kampanart Suangtho)</td><td>66080502218</td><td class="left">ออกแบบ Stage 4–5 (Vertical Denoise, 21-Line Fusion, Mod-10 Erasure Recovery), Web Studio, Poster A0 และ Report</td></tr>
+      <tr><th class="left">สมาชิกทีม 007x</th><th>รหัสนักศึกษา</th><th class="left">บทบาทและหน้าที่ความรับผิดชอบ</th></tr>
+      <tr><td class="left">นาย กรณ์ดนัย ป้องสุพรรณ (Korndanai Pongsuparn)</td><td>66080502216</td><td class="left">ออกแบบและพัฒนา Stage 1–3 (Coarse-to-Fine, 360° Structure Tensor, Hough Alignment), จัดทำชุดข้อมูลภาพถ่ายจริง 50 ภาพ และทดสอบ Speed Ablation</td></tr>
+      <tr><td class="left">นาย กัมปนาท สวงโท (Kampanart Suangtho)</td><td>66080502218</td><td class="left">ออกแบบและพัฒนา Stage 4–5 (Vertical Denoise, 21-Line Fusion, Mod-10 Recovery), พัฒนา Web Studio (<code>app.py</code>), จัดทำ Poster A0 และรายงานฉบับสมบูรณ์</td></tr>
     </table>
 
     <div class="qr-row">
