@@ -5,12 +5,20 @@ import subprocess
 import sys
 
 import cv2
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
 import qrcode
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "outputs")
 REPO_URL = "https://github.com/BJo-13070/ICE415-Barcode1D-007x"
 EDGE_EXE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+from src.pipeline import BarcodePipeline, PipelineConfig
 
 
 def b64_img(path: str) -> str:
@@ -56,6 +64,158 @@ def render_html_to_pdf(html_path: str, pdf_path: str) -> None:
     if res.returncode != 0 or not os.path.exists(pdf_path):
         raise RuntimeError(f"Edge PDF render failed ({res.returncode}): {res.stderr}\n{res.stdout}")
     print(f"Rendered PDF: {pdf_path}")
+
+
+def generate_poster_portrait_figures(data: dict) -> dict:
+    """Generate dedicated portrait-aspect poster figures without altering landscape report figures."""
+    test_dir = os.path.join(BASE_DIR, "test_images")
+    with open(os.path.join(test_dir, "ground_truth.json"), "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    slate = "#1e293b"
+    teal = "#0d9488"
+    amber = "#d97706"
+
+    # 1. 3x2 Portrait Real Sample Grid
+    p_grid = os.path.join(OUT_DIR, "poster_v_grid_3x2.png")
+    picks = [
+        ("real_14_glade_can", "1. Raw S25 Ultra (90° Curved)"),
+        ("real_13_pink_pouch", "2. Raw S25 Ultra (Cluttered Tilt)"),
+        ("real_02_spray_bottle", "3. Raw Photo (Dark Background)"),
+        ("rnoise_04_gauss70", "4. Heavy ISO Noise (sigma=70)"),
+        ("rbroken_03_3bar_vert", "5. Broken Barcode (3 Bars Cut)"),
+        ("rshadow_02_glare_spot", "6. Specular Glare & Shadow"),
+    ]
+    fig, axes = plt.subplots(3, 2, figsize=(8.0, 10.6), dpi=240)
+    fig.patch.set_facecolor("#ffffff")
+    for ax, (item_id, title) in zip(axes.flat, picks):
+        item = next(m for m in manifest if m["id"] == item_id)
+        im = cv2.imread(os.path.join(test_dir, item["rel_path"]))
+        rgb = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+        bx, by, bw, bh = item["ground_truth_bbox"]
+        cv2.rectangle(rgb, (bx, by), (bx + bw, by + bh), (13, 148, 136), max(4, int(max(rgb.shape[:2]) / 260)))
+        ax.imshow(rgb)
+        ax.set_title(title, fontsize=13, fontweight="bold", color=slate, pad=5)
+        ax.axis("off")
+    plt.tight_layout(pad=0.8)
+    plt.savefig(p_grid, facecolor="#ffffff")
+    plt.close(fig)
+
+    # 2. 3x2 Portrait Step-by-Step Pipeline Output (same broken-3-bar image)
+    p_steps = os.path.join(OUT_DIR, "poster_v_steps_3x2.png")
+    item_s = next(m for m in manifest if m["id"] == "rbroken_03_3bar_vert")
+    bgr_s = cv2.imread(os.path.join(test_dir, item_s["rel_path"]))
+    res = BarcodePipeline(PipelineConfig()).run(bgr_s)
+
+    fig, axes = plt.subplots(3, 2, figsize=(8.4, 9.2), dpi=240)
+    fig.patch.set_facecolor("#ffffff")
+
+    ax = axes[0, 0]
+    ax.imshow(cv2.cvtColor(res["annotated"], cv2.COLOR_BGR2RGB))
+    ax.set_title("1. Input + Coarse-to-Fine Box", fontsize=12.5, fontweight="bold", color=slate)
+    ax.axis("off")
+
+    ax = axes[0, 1]
+    ax.imshow(res["stage2"]["g_diff"], cmap="viridis")
+    ax.set_title("2. Structure Tensor Coherency", fontsize=12.5, fontweight="bold", color=teal)
+    ax.axis("off")
+
+    ax = axes[1, 0]
+    ax.imshow(res["stage2"]["opened"], cmap="gray")
+    ax.set_title("3. Morph Clean + CCA Filter", fontsize=12.5, fontweight="bold", color=teal)
+    ax.axis("off")
+
+    ax = axes[1, 1]
+    ax.imshow(cv2.cvtColor(res["stage3"]["hough_vis"], cv2.COLOR_BGR2RGB))
+    ang = res["stage3"]["detected_angle_deg"]
+    ax.set_title(f"4. 0-360° Align + Hough ({ang:+.1f}°)", fontsize=12.5, fontweight="bold", color=teal)
+    ax.axis("off")
+
+    ax = axes[2, 0]
+    dvis = cv2.cvtColor(res["stage3"]["deskewed_roi"], cv2.COLOR_GRAY2RGB)
+    dw = dvis.shape[1]
+    for st in res["stage4"]["strips"]:
+        cv2.line(dvis, (0, st["y_center"]), (dw, st["y_center"]), (13, 148, 136), 1)
+    ax.imshow(dvis)
+    ax.set_title("5. Vertical Denoise + 21 Lines", fontsize=12.5, fontweight="bold", color=teal)
+    ax.axis("off")
+
+    ax = axes[2, 1]
+    prof = res["stage4"]["primary_profile"]
+    thr = res["stage4"]["primary_thresh"]
+    bin1 = res["stage4"]["primary_binary"]
+    xs = np.arange(len(prof))
+    ax.plot(xs, prof, color="#0284c7", lw=1.3, label="1D Signal f(x)")
+    ax.plot(xs, thr, color=amber, lw=1.3, ls="--", label="Adaptive T(x)")
+    ax.fill_between(xs, 0, 255, where=(bin1 == 1), color=teal, alpha=0.18)
+    ax.set_ylim(0, 260)
+    ax.set_xlim(0, max(10, len(prof)))
+    code = res["stage5"].get("code", "-")
+    rmode = res["stage5"].get("recovery_mode", "-")
+    ax.set_title(f"6. Decoded: {code} ({rmode})", fontsize=12, fontweight="bold", color=teal)
+    ax.tick_params(labelsize=9)
+    ax.legend(loc="lower right", fontsize=8.5)
+
+    plt.tight_layout(pad=0.9)
+    plt.savefig(p_steps, facecolor="#ffffff")
+    plt.close(fig)
+
+    # 3. 2x1 Stacked Portrait Parameter Study
+    p_param = os.path.join(OUT_DIR, "poster_v_param_2x1.png")
+    studies = data["parameter_studies"]
+    sp = data["speed_ablation"]
+    ot = data["ours_summary"]["test"]
+    bt = data["baseline_summary"]["test"]
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.8, 8.2), dpi=250)
+    fig.patch.set_facecolor("#ffffff")
+
+    bars = studies["missing_bars"]["bars"]
+    b_bar = studies["missing_bars"]["baseline_acc"]
+    o_bar = studies["missing_bars"]["ours_acc"]
+    ax1.plot(bars, b_bar, marker="s", lw=2.6, ms=7, color="#64748b", ls="--", label="Baseline (Otsu, 1-line)")
+    ax1.plot(bars, o_bar, marker="o", lw=3.2, ms=8, color=amber, label="Ours (3-Tier Recovery)")
+    ax1.fill_between(bars, b_bar, o_bar, color=amber, alpha=0.12)
+    for x, y in zip(bars, o_bar):
+        ax1.annotate(f"{y:.0f}%", (x, y), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=11, fontweight="bold", color=slate)
+    ax1.set_title("A. Broken Barcode Recovery (Missing 0–5 Bars)", fontsize=13.5, fontweight="bold", color=slate, pad=8)
+    ax1.set_xlabel("Missing Vertical Bars (Modules)", fontsize=11.5, fontweight="bold", color=slate)
+    ax1.set_ylabel("Exact Decode Rate (%)", fontsize=11.5, fontweight="bold", color=slate)
+    ax1.set_ylim(-5, 118)
+    ax1.set_xticks(bars)
+    ax1.tick_params(labelsize=11)
+    ax1.grid(True, linestyle="--", alpha=0.45)
+    ax1.legend(loc="lower left", fontsize=11)
+
+    sigs = studies["gaussian_noise"]["sigma"]
+    b_noi = studies["gaussian_noise"]["baseline_acc"]
+    o_noi = studies["gaussian_noise"]["ours_acc"]
+    ax2.plot(sigs, b_noi, marker="s", lw=2.6, ms=7, color="#64748b", ls="--", label="Baseline")
+    ax2.plot(sigs, o_noi, marker="o", lw=3.2, ms=8, color=teal, label="Ours (Vertical Denoise + Fusion)")
+    ax2.fill_between(sigs, b_noi, o_noi, color=teal, alpha=0.12)
+    for x, y in zip(sigs, o_noi):
+        ax2.annotate(f"{y:.0f}%", (x, y), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=11, fontweight="bold", color=slate)
+    ax2.set_title("B. Gaussian Noise Robustness (sigma = 0 to 80)", fontsize=13.5, fontweight="bold", color=slate, pad=8)
+    ax2.set_xlabel("Noise Std Dev (sigma)", fontsize=11.5, fontweight="bold", color=slate)
+    ax2.set_ylabel("Exact Decode Rate (%)", fontsize=11.5, fontweight="bold", color=slate)
+    ax2.set_ylim(-5, 118)
+    ax2.set_xticks(sigs)
+    ax2.tick_params(labelsize=11)
+    ax2.grid(True, linestyle="--", alpha=0.45)
+    ax2.legend(loc="lower left", fontsize=11)
+
+    fig.suptitle(
+        f"9MP Speedup: {sp['mean_no_coarse_ms']:.0f} → {sp['mean_coarse_ms']:.0f} ms ({sp['speedup_x']:.1f}x) | Test: {bt['decoding_acc']:.1f}% → {ot['decoding_acc']:.1f}%",
+        fontsize=13,
+        fontweight="bold",
+        color=amber,
+        y=0.985,
+    )
+    plt.tight_layout(rect=[0, 0, 1, 0.955], h_pad=1.6)
+    plt.savefig(p_param, facecolor="#ffffff")
+    plt.close(fig)
+
+    return {"v_grid": p_grid, "v_steps": p_steps, "v_study": p_param}
 
 
 def build_poster_html(data: dict, imgs: dict) -> str:
@@ -258,7 +418,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     line-height: 1.08;
   }}
   .tpl-en {{
-    font-size: 32pt;
+    font-size: 34pt;
     font-weight: 800;
   }}
   .c-slate {{ color: #1E293B; }}
@@ -267,14 +427,14 @@ def build_poster_html(data: dict, imgs: dict) -> str:
   .c-amber {{ color: #B45309; }}
   .c-red {{ color: #DC2626; }}
   .tpl-th {{
-    font-size: 19.5pt;
+    font-size: 21pt;
     font-weight: 600;
     color: #475569;
     margin-top: 0.8mm;
   }}
   .tpl-tag {{
     margin-left: auto;
-    font-size: 16.5pt;
+    font-size: 17pt;
     font-weight: 700;
     padding: 1mm 3mm;
     border-radius: 999px;
@@ -289,23 +449,20 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     flex-direction: column;
     gap: 2.2mm;
   }}
-  .fig-grow {{
-    margin: auto 0;
-  }}
   p, li {{
-    font-size: 21.5pt;
+    font-size: 23.5pt;
     line-height: 1.3;
     color: #1E293B;
   }}
   .th {{
-    font-size: 19.5pt;
-    line-height: 1.33;
+    font-size: 21.5pt;
+    line-height: 1.32;
   }}
   ul {{
     padding-left: 6.5mm;
     display: flex;
     flex-direction: column;
-    gap: 2.2mm;
+    gap: 2.4mm;
   }}
   strong {{
     color: #0F172A;
@@ -319,7 +476,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     color: #0F172A;
   }}
   .caption {{
-    font-size: 18pt;
+    font-size: 19.5pt;
     color: #475569;
     line-height: 1.24;
     text-align: center;
@@ -363,13 +520,13 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     justify-content: center;
   }}
   .p-node .pn-k {{
-    font-size: 18pt;
+    font-size: 19pt;
     font-weight: 800;
     color: #0F766E;
     line-height: 1.12;
   }}
   .p-node .pn-v {{
-    font-size: 18pt;
+    font-size: 19pt;
     color: #334155;
     line-height: 1.15;
     margin-top: 0.6mm;
@@ -386,14 +543,14 @@ def build_poster_html(data: dict, imgs: dict) -> str:
   .method-list {{
     display: flex;
     flex-direction: column;
-    gap: 2mm;
+    gap: 2.2mm;
   }}
   .m-item {{
     background: #F8FAFC;
     border-left: 2.2mm solid #0D9488;
-    padding: 2mm 3.5mm;
+    padding: 2.4mm 3.8mm;
     border-radius: 1.8mm;
-    font-size: 21pt;
+    font-size: 22pt;
     line-height: 1.24;
   }}
 
@@ -401,11 +558,11 @@ def build_poster_html(data: dict, imgs: dict) -> str:
   table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 20pt;
+    font-size: 21pt;
   }}
   th, td {{
     border: 0.5mm solid #CBD5E1;
-    padding: 2.2mm 3mm;
+    padding: 2.5mm 3.2mm;
     text-align: center;
     line-height: 1.2;
   }}
@@ -460,7 +617,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     gap: 2.2mm;
   }}
   .refs-line {{
-    font-size: 17pt;
+    font-size: 18pt;
     line-height: 1.3;
     color: #334155;
   }}
@@ -516,11 +673,11 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           </div>
           <span class="tpl-tag">50 Images (18/32)</span>
         </div>
-        <div class="fig-group fig-grow">
+        <div class="fig-group">
           <div class="fig-wrap">
-            <img src="{imgs['grid']}" alt="2x3 Real Sample Images">
+            <img src="{imgs['v_grid']}" alt="3x2 Real Sample Images">
           </div>
-          <div class="caption">Fig 1. Sampled 2×3 range of conditions: raw S25 Ultra photos (90°, cluttered tilt, dark background) plus 1:1 native-resolution heavy noise (σ=70), 3-bar physical cut, and glare variants.</div>
+          <div class="caption">Fig 1. Sampled 3×2 range of conditions: raw S25 Ultra photos (90°, cluttered tilt, dark background) plus 1:1 native-resolution heavy noise (σ=70), 3-bar physical cut, and glare variants.</div>
         </div>
 
         <table>
@@ -584,9 +741,9 @@ def build_poster_html(data: dict, imgs: dict) -> str:
         </div>
 
         <!-- STEP-BY-STEP IMAGES -->
-        <div class="fig-group fig-grow">
+        <div class="fig-group">
           <div class="fig-wrap">
-            <img src="{imgs['steps']}" alt="Step-by-Step Pipeline Output">
+            <img src="{imgs['v_steps']}" alt="Step-by-Step Pipeline Output">
           </div>
           <div class="caption">Fig 2. Step-by-step output on the SAME broken-3-bar image (<code>rbroken_03_3bar_vert</code>): Coarse ROI → Tensor Coherency → CCA → Hough Align → Vertical Denoise 21 Lines → Mod-10 solves digit <code>4</code> → <strong>8854060607011</strong>.</div>
         </div>
@@ -684,20 +841,13 @@ def build_poster_html(data: dict, imgs: dict) -> str:
 
         <div class="fig-group">
           <div class="fig-wrap">
-            <img src="{imgs['study']}" alt="Parameter Studies">
+            <img src="{imgs['v_study']}" alt="Parameter Studies">
           </div>
-          <div class="caption">Fig 3. Parameter studies on 4 real bases: (A) Missing 0–5 vertical bars (Ours <code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Gaussian noise σ = 0..80. Test mean latency: <code>{ot['mean_ms']:.1f} ms</code> (Med <code>{ot['median_ms']:.1f} ms</code>), Mean IoU: <code>{bt['mean_iou']:.3f} → {ot['mean_iou']:.3f}</code>.</div>
-        </div>
-
-        <div class="fig-group fig-grow">
-          <div class="fig-wrap">
-            <img src="{imgs['bench']}" alt="Category Breakdown Chart">
-          </div>
-          <div class="caption">Fig 4. Category accuracy breakdown across all 43 non-failure real-centric images (<code>00</code>: {c0_o}/{c0_n}, <code>02</code>: {c2_o}/{c2_n}, <code>03</code>: {c3_o}/{c3_n}, <code>04</code> Shadow &amp; 45°–180° Skew: <strong>{c4_o}/{c4_n} = 100%</strong>).</div>
+          <div class="caption">Fig 3. Parameter studies on 4 real bases: (A) Missing 0–5 vertical bars (Ours <code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Gaussian noise σ = 0..80. Test latency: <code>{ot['mean_ms']:.1f} ms</code> (Med <code>{ot['median_ms']:.1f} ms</code>), Mean IoU: <code>{bt['mean_iou']:.3f} → {ot['mean_iou']:.3f}</code>.</div>
         </div>
 
         <div class="callout-amber">
-          <p class="th"><strong>Why These Metrics Fit:</strong> Retail checkout requires exact 13-digit match and <strong>100% Checksum Integrity (0 FP)</strong> so damaged barcodes never mischarge, while <strong>9MP Latency</strong> proves real-time smartphone viability (4/4 Test shadow/skew pass at 100%).</p>
+          <p class="th"><strong>Why These Metrics Fit:</strong> Retail checkout requires exact 13-digit match and <strong>100% Checksum Integrity (0 FP)</strong> so damaged barcodes never mischarge, while <strong>9MP Latency</strong> proves mobile viability (8/8 = 100% on Shadow &amp; 45°–180° Skew).</p>
         </div>
       </div>
 
@@ -715,7 +865,7 @@ def build_poster_html(data: dict, imgs: dict) -> str:
           <div class="fig-wrap">
             <img src="{imgs['failures']}" alt="3 Actual Real Failing Inputs">
           </div>
-          <div class="caption">Fig 5. Actual failing real photos showing localized ROI (when found) and safe <code>REJECTED (None)</code> output (0 False Positives).</div>
+          <div class="caption">Fig 4. Actual failing real photos showing localized ROI (when found) and safe <code>REJECTED (None)</code> output (0 False Positives).</div>
         </div>
 
         <div class="callout-red">
@@ -1372,6 +1522,7 @@ def main() -> None:
 
     qr_path = os.path.join(OUT_DIR, "repo_qr.png")
     generate_qr(qr_path)
+    v_paths = generate_poster_portrait_figures(data)
 
     imgs = {
         "qr": b64_img(qr_path),
@@ -1380,6 +1531,9 @@ def main() -> None:
         "study": b64_img(os.path.join(OUT_DIR, "poster_fig_param_study.png")),
         "failures": b64_img(os.path.join(OUT_DIR, "poster_fig_failures.png")),
         "bench": b64_img(os.path.join(OUT_DIR, "benchmark_summary.png")),
+        "v_grid": b64_img(v_paths["v_grid"]),
+        "v_steps": b64_img(v_paths["v_steps"]),
+        "v_study": b64_img(v_paths["v_study"]),
     }
 
     poster_html = os.path.join(BASE_DIR, "_tmp_poster.html")
