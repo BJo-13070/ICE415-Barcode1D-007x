@@ -15,8 +15,8 @@
       "mean_iou": 0.323,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 60.0,
-      "median_ms": 39.5
+      "mean_ms": 75.7,
+      "median_ms": 53.0
     },
     "dev": {
       "total": 18,
@@ -27,8 +27,8 @@
       "mean_iou": 0.207,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 58.8,
-      "median_ms": 32.3
+      "mean_ms": 75.8,
+      "median_ms": 55.3
     },
     "test": {
       "total": 32,
@@ -39,8 +39,8 @@
       "mean_iou": 0.386,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 60.6,
-      "median_ms": 43.2
+      "mean_ms": 75.6,
+      "median_ms": 52.6
     }
   },
   "ours_summary": {
@@ -54,8 +54,8 @@
       "mean_iou": 0.671,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 153.3,
-      "median_ms": 120.1
+      "mean_ms": 170.7,
+      "median_ms": 120.3
     },
     "dev": {
       "total": 18,
@@ -66,8 +66,8 @@
       "mean_iou": 0.598,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 131.1,
-      "median_ms": 76.9
+      "mean_ms": 145.0,
+      "median_ms": 76.8
     },
     "test": {
       "total": 32,
@@ -78,8 +78,8 @@
       "mean_iou": 0.71,
       "checksum_integrity": 100.0,
       "false_positives": 0,
-      "mean_ms": 165.1,
-      "median_ms": 134.4
+      "mean_ms": 184.5,
+      "median_ms": 131.8
     }
   },
   "parameter_studies": {
@@ -139,36 +139,36 @@
         "id": "real_14_glade_can",
         "filename": "20261201_225849.jpg",
         "shape": "2252x4000",
-        "no_coarse_ms": 436.3,
-        "coarse_ms": 47.3,
+        "no_coarse_ms": 519.8,
+        "coarse_ms": 59.5,
         "no_coarse_ok": true,
         "coarse_ok": true,
-        "speedup": 9.2
+        "speedup": 8.7
       },
       {
         "id": "real_11_interpharma_box",
         "filename": "20261201_225818.jpg",
         "shape": "2252x4000",
-        "no_coarse_ms": 474.5,
-        "coarse_ms": 61.0,
+        "no_coarse_ms": 508.5,
+        "coarse_ms": 64.3,
         "no_coarse_ok": true,
         "coarse_ok": true,
-        "speedup": 7.8
+        "speedup": 7.9
       },
       {
         "id": "real_13_pink_pouch",
         "filename": "20261201_225841.jpg",
         "shape": "2252x4000",
-        "no_coarse_ms": 447.6,
-        "coarse_ms": 51.7,
+        "no_coarse_ms": 530.2,
+        "coarse_ms": 57.0,
         "no_coarse_ok": true,
         "coarse_ok": true,
-        "speedup": 8.7
+        "speedup": 9.3
       }
     ],
-    "mean_no_coarse_ms": 452.8,
-    "mean_coarse_ms": 53.3,
-    "speedup_x": 8.5
+    "mean_no_coarse_ms": 519.5,
+    "mean_coarse_ms": 60.3,
+    "speedup_x": 8.6
   },
   "ours_results": [
     {
@@ -191,7 +191,7 @@
       "detected_angle_deg": -0.11,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 76.9,
+      "elapsed_ms": 76.8,
       "error": null
     },
     {
@@ -214,7 +214,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 159.2,
+      "elapsed_ms": 161.3,
       "error": null
     },
     {
@@ -237,7 +237,7 @@
       "detected_angle_deg": -88.78,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 116.0,
+      "elapsed_ms": 120.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -260,7 +260,7 @@
       "detected_angle_deg": 17.73,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 202.2,
+      "elapsed_ms": 198.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -283,7 +283,7 @@
       "detected_angle_deg": -5.29,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 193.5,
+      "elapsed_ms": 209.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -306,7 +306,7 @@
       "detected_angle_deg": -83.84,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 160.9,
+      "elapsed_ms": 160.6,
       "error": null
     },
     {
@@ -329,7 +329,7 @@
       "detected_angle_deg": 85.32,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 187.8,
+      "elapsed_ms": 190.5,
       "error": null
     },
     {
@@ -352,7 +352,7 @@
       "detected_angle_deg": 90.07,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 148.8,
+      "elapsed_ms": 143.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -375,7 +375,7 @@
       "detected_angle_deg": -80.9,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 202.5,
+      "elapsed_ms": 203.4,
       "error": null
     },
     {
@@ -398,7 +398,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 148.9,
+      "elapsed_ms": 152.2,
       "error": null
     },
     {
@@ -421,7 +421,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 54.0,
+      "elapsed_ms": 56.0,
       "error": null
     },
     {
@@ -444,7 +444,7 @@
       "detected_angle_deg": 62.71,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 213.9,
+      "elapsed_ms": 203.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -467,7 +467,7 @@
       "detected_angle_deg": -25.74,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 55.2,
+      "elapsed_ms": 51.8,
       "error": null
     },
     {
@@ -490,7 +490,7 @@
       "detected_angle_deg": -88.15,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 52.9,
+      "elapsed_ms": 51.5,
       "error": null
     },
     {
@@ -513,7 +513,7 @@
       "detected_angle_deg": -7.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 276.8,
+      "elapsed_ms": 280.4,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -536,7 +536,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 158.5,
+      "elapsed_ms": 160.9,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -559,7 +559,7 @@
       "detected_angle_deg": -87.71,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 62.0,
+      "elapsed_ms": 67.7,
       "error": null
     },
     {
@@ -582,7 +582,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 351.2,
+      "elapsed_ms": 376.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -605,7 +605,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 348.0,
+      "elapsed_ms": 394.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -628,7 +628,7 @@
       "detected_angle_deg": 85.51,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 315.8,
+      "elapsed_ms": 425.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -651,7 +651,7 @@
       "detected_angle_deg": -81.72,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 324.9,
+      "elapsed_ms": 425.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -674,7 +674,7 @@
       "detected_angle_deg": -24.64,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 376.3,
+      "elapsed_ms": 442.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -697,7 +697,7 @@
       "detected_angle_deg": -87.67,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 317.2,
+      "elapsed_ms": 342.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -720,7 +720,7 @@
       "detected_angle_deg": -83.53,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 65.7,
+      "elapsed_ms": 69.0,
       "error": null
     },
     {
@@ -743,7 +743,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 313.7,
+      "elapsed_ms": 333.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -766,7 +766,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 48.2,
+      "elapsed_ms": 48.8,
       "error": null
     },
     {
@@ -789,7 +789,7 @@
       "detected_angle_deg": 92.0,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 285.2,
+      "elapsed_ms": 279.8,
       "error": null
     },
     {
@@ -812,7 +812,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 317.5,
+      "elapsed_ms": 322.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -835,7 +835,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 120.1,
+      "elapsed_ms": 120.3,
       "error": null
     },
     {
@@ -858,7 +858,7 @@
       "detected_angle_deg": -87.75,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 308.3,
+      "elapsed_ms": 340.8,
       "error": "Checksum failed on all scanlines"
     },
     {
@@ -881,7 +881,7 @@
       "detected_angle_deg": 85.06,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 55.9,
+      "elapsed_ms": 56.1,
       "error": null
     },
     {
@@ -904,7 +904,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 49.8,
+      "elapsed_ms": 55.7,
       "error": null
     },
     {
@@ -927,7 +927,7 @@
       "detected_angle_deg": -81.24,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 305.5,
+      "elapsed_ms": 406.7,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -950,7 +950,7 @@
       "detected_angle_deg": -25.32,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 54.7,
+      "elapsed_ms": 66.1,
       "error": null
     },
     {
@@ -973,7 +973,7 @@
       "detected_angle_deg": -83.49,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 58.4,
+      "elapsed_ms": 97.5,
       "error": null
     },
     {
@@ -996,7 +996,7 @@
       "detected_angle_deg": -86.39,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 43.8,
+      "elapsed_ms": 61.7,
       "error": null
     },
     {
@@ -1019,7 +1019,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 48.4,
+      "elapsed_ms": 60.3,
       "error": null
     },
     {
@@ -1042,7 +1042,7 @@
       "detected_angle_deg": -0.5,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 46.6,
+      "elapsed_ms": 61.2,
       "error": null
     },
     {
@@ -1065,7 +1065,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 43.7,
+      "elapsed_ms": 49.6,
       "error": null
     },
     {
@@ -1088,7 +1088,7 @@
       "detected_angle_deg": -87.64,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 48.0,
+      "elapsed_ms": 60.6,
       "error": null
     },
     {
@@ -1111,7 +1111,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 46.2,
+      "elapsed_ms": 60.3,
       "error": null
     },
     {
@@ -1134,7 +1134,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 2,
       "total_scanlines": 21,
-      "elapsed_ms": 157.5,
+      "elapsed_ms": 197.1,
       "error": null
     },
     {
@@ -1157,7 +1157,7 @@
       "detected_angle_deg": -55.13,
       "valid_scanlines": 1,
       "total_scanlines": 21,
-      "elapsed_ms": 60.6,
+      "elapsed_ms": 72.1,
       "error": null
     },
     {
@@ -1180,7 +1180,7 @@
       "detected_angle_deg": -42.25,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 52.8,
+      "elapsed_ms": 70.2,
       "error": null
     },
     {
@@ -1203,7 +1203,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 56.0,
+      "elapsed_ms": 55.5,
       "error": null
     },
     {
@@ -1226,7 +1226,7 @@
       "detected_angle_deg": 50.68,
       "valid_scanlines": 5,
       "total_scanlines": 21,
-      "elapsed_ms": 51.7,
+      "elapsed_ms": 62.0,
       "error": null
     },
     {
@@ -1249,7 +1249,7 @@
       "detected_angle_deg": 81.79,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 142.0,
+      "elapsed_ms": 172.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1272,7 +1272,7 @@
       "detected_angle_deg": -87.03,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 105.5,
+      "elapsed_ms": 137.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1295,7 +1295,7 @@
       "detected_angle_deg": 3.0,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 114.8,
+      "elapsed_ms": 138.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1318,7 +1318,7 @@
       "detected_angle_deg": 8.5,
       "valid_scanlines": 0,
       "total_scanlines": 21,
-      "elapsed_ms": 68.8,
+      "elapsed_ms": 109.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     }
   ],
@@ -1343,7 +1343,7 @@
       "detected_angle_deg": -0.5,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 25.0,
+      "elapsed_ms": 42.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1366,7 +1366,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 28.1,
+      "elapsed_ms": 42.4,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1389,7 +1389,7 @@
       "detected_angle_deg": 32.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 23.0,
+      "elapsed_ms": 28.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1412,7 +1412,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 145.7,
+      "elapsed_ms": 163.9,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1435,7 +1435,7 @@
       "detected_angle_deg": -12.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 136.9,
+      "elapsed_ms": 173.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1458,7 +1458,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 127.8,
+      "elapsed_ms": 152.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1481,7 +1481,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 128.2,
+      "elapsed_ms": 143.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1504,7 +1504,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 120.9,
+      "elapsed_ms": 130.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1527,7 +1527,7 @@
       "detected_angle_deg": 11.5,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 123.8,
+      "elapsed_ms": 154.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1550,7 +1550,7 @@
       "detected_angle_deg": -1.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 126.6,
+      "elapsed_ms": 124.5,
       "error": null
     },
     {
@@ -1573,7 +1573,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 135.2,
+      "elapsed_ms": 154.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1596,7 +1596,7 @@
       "detected_angle_deg": -27.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 139.3,
+      "elapsed_ms": 159.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1619,7 +1619,7 @@
       "detected_angle_deg": -27.5,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 128.4,
+      "elapsed_ms": 148.5,
       "error": null
     },
     {
@@ -1642,7 +1642,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 136.7,
+      "elapsed_ms": 188.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1665,7 +1665,7 @@
       "detected_angle_deg": -7.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 140.5,
+      "elapsed_ms": 166.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1688,7 +1688,7 @@
       "detected_angle_deg": 9.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 130.6,
+      "elapsed_ms": 147.7,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1711,7 +1711,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 39.5,
+      "elapsed_ms": 50.7,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1734,7 +1734,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 62.9,
+      "elapsed_ms": 70.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1757,7 +1757,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 51.2,
+      "elapsed_ms": 60.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1780,7 +1780,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 24.4,
+      "elapsed_ms": 30.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1803,7 +1803,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 24.2,
+      "elapsed_ms": 25.7,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1826,7 +1826,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 94.0,
+      "elapsed_ms": 114.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1849,7 +1849,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 45.6,
+      "elapsed_ms": 53.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1872,7 +1872,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 41.3,
+      "elapsed_ms": 62.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1895,7 +1895,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 60.2,
+      "elapsed_ms": 78.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1918,7 +1918,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 31.2,
+      "elapsed_ms": 42.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1941,7 +1941,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 25.5,
+      "elapsed_ms": 31.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1964,7 +1964,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 41.8,
+      "elapsed_ms": 43.4,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -1987,7 +1987,7 @@
       "detected_angle_deg": -1.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 29.0,
+      "elapsed_ms": 34.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2010,7 +2010,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 25.6,
+      "elapsed_ms": 52.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2033,7 +2033,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 23.1,
+      "elapsed_ms": 31.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2056,7 +2056,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 34.7,
+      "elapsed_ms": 39.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2079,7 +2079,7 @@
       "detected_angle_deg": 11.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 23.1,
+      "elapsed_ms": 31.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2102,7 +2102,7 @@
       "detected_angle_deg": -28.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 26.8,
+      "elapsed_ms": 41.3,
       "error": null
     },
     {
@@ -2125,7 +2125,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 25.8,
+      "elapsed_ms": 64.6,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2148,7 +2148,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 28.2,
+      "elapsed_ms": 80.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2171,7 +2171,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 34.2,
+      "elapsed_ms": 46.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2194,7 +2194,7 @@
       "detected_angle_deg": -1.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 16.6,
+      "elapsed_ms": 21.6,
       "error": null
     },
     {
@@ -2217,7 +2217,7 @@
       "detected_angle_deg": -10.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 17.8,
+      "elapsed_ms": 23.6,
       "error": null
     },
     {
@@ -2240,7 +2240,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 25.9,
+      "elapsed_ms": 48.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2263,7 +2263,7 @@
       "detected_angle_deg": -2.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 15.2,
+      "elapsed_ms": 23.8,
       "error": null
     },
     {
@@ -2286,7 +2286,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 32.3,
+      "elapsed_ms": 55.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2309,7 +2309,7 @@
       "detected_angle_deg": 35.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 44.6,
+      "elapsed_ms": 48.3,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2332,7 +2332,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 67.6,
+      "elapsed_ms": 92.1,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2355,7 +2355,7 @@
       "detected_angle_deg": -1.0,
       "valid_scanlines": 1,
       "total_scanlines": 1,
-      "elapsed_ms": 17.7,
+      "elapsed_ms": 26.0,
       "error": null
     },
     {
@@ -2378,7 +2378,7 @@
       "detected_angle_deg": -28.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 46.1,
+      "elapsed_ms": 54.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2401,7 +2401,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 28.4,
+      "elapsed_ms": 34.5,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2424,7 +2424,7 @@
       "detected_angle_deg": 0.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 21.3,
+      "elapsed_ms": 26.2,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2447,7 +2447,7 @@
       "detected_angle_deg": 2.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 18.5,
+      "elapsed_ms": 19.0,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     },
     {
@@ -2470,7 +2470,7 @@
       "detected_angle_deg": 16.0,
       "valid_scanlines": 0,
       "total_scanlines": 1,
-      "elapsed_ms": 7.8,
+      "elapsed_ms": 9.8,
       "error": "Could not match EAN-13 Guard/Module pattern on any scanline"
     }
   ]

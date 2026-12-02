@@ -58,7 +58,7 @@ Outputs are saved to `outputs/evaluation_results.json`, `outputs/evaluation_repo
 ```bash
 python app.py
 ```
-Then open `http://127.0.0.1:8080` in your browser to inspect all 5 stages interactively or upload custom barcode photos.
+Then open `http://127.0.0.1:8050` in your browser to inspect all 5 stages interactively or upload custom barcode photos.
 
 ---
 
@@ -68,9 +68,8 @@ Then open `http://127.0.0.1:8080` in your browser to inspect all 5 stages intera
 - `src/pipeline.py` — 5-stage Classical DIP pipeline (`BarcodePipeline` & `PipelineConfig`).
 - `generate_dataset.py` — Option B real-centric 50-image benchmark generator with stratified `dev`/`test` split.
 - `evaluate.py` — Reproducible Baseline vs Ours benchmark, Missing-Bar & Noise parameter studies, and figure generator.
-- `app.py` — Interactive 5-stage Web Studio server.
-- `POSTER_A0.pdf` — A0 portrait academic poster following the ICE415 template.
-- `REPORT_6_PAGES.pdf` — 6-page technical report.
+- `build_docs.py` — Generates `POSTER_A0.pdf` and `REPORT_6_PAGES.pdf` (outputs to `../../Doc/` when present, or the repo root on standalone clones).
+- `app.py` — Interactive 5-stage Web Studio server (`http://127.0.0.1:8050`).
 
 ---
 

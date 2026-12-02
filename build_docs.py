@@ -1367,8 +1367,10 @@ def main() -> None:
 
     poster_html = os.path.join(BASE_DIR, "_tmp_poster.html")
     report_html = os.path.join(BASE_DIR, "_tmp_report.html")
-    poster_pdf = os.path.join(BASE_DIR, "POSTER_A0.pdf")
-    report_pdf = os.path.join(BASE_DIR, "REPORT_6_PAGES.pdf")
+    doc_dir = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "Doc"))
+    out_pdf_dir = doc_dir if os.path.isdir(doc_dir) else BASE_DIR
+    poster_pdf = os.path.join(out_pdf_dir, "POSTER_A0.pdf")
+    report_pdf = os.path.join(out_pdf_dir, "REPORT_6_PAGES.pdf")
 
     with open(poster_html, "w", encoding="utf-8") as f:
         f.write(build_poster_html(data, imgs))
