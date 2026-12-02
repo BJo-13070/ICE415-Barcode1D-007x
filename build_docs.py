@@ -194,106 +194,143 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     line-height: 1.15;
   }}
 
-  /* 3-COLUMN GRID */
+  /* 3-COLUMN GRID + BOTTOM PANEL 8 */
   .columns {{
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1.12fr 1fr;
-    gap: 8.5mm;
+    grid-template-columns: 0.96fr 1.08fr 0.98fr;
+    gap: 7.5mm;
     min-height: 0;
   }}
   .col {{
     display: flex;
     flex-direction: column;
-    gap: 8mm;
+    gap: 7mm;
     min-height: 0;
   }}
 
-  /* PANELS */
+  /* TEMPLATE-STYLE PANELS */
   .panel {{
     background: #FFFFFF;
-    border-radius: 5.5mm;
+    border-radius: 4.5mm;
     border: 0.6mm solid #CBD5E1;
-    box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.06);
+    box-shadow: 0 1.5mm 4mm rgba(15, 23, 42, 0.05);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-  }}
-  .panel-head {{
-    padding: 4.5mm 7mm;
-    color: #FFFFFF;
-    font-size: 33pt;
-    font-weight: 800;
-    letter-spacing: 0.2pt;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }}
-  .panel-head .tag {{
-    font-size: 19pt;
-    font-weight: 700;
-    background: rgba(255,255,255,0.2);
-    padding: 1mm 4mm;
-    border-radius: 999px;
-  }}
-  .head-slate {{ background: #1E293B; }}
-  .head-teal {{ background: #0D9488; }}
-  .head-purple {{ background: #6D28D9; }}
-  .head-amber {{ background: #D97706; }}
-  .head-red {{ background: #DC2626; }}
-
-  .panel-body {{
     padding: 5.5mm 6.5mm;
+    gap: 4mm;
+  }}
+  .p-slate {{ border-top: 2.2mm solid #1E293B; }}
+  .p-teal {{ border-top: 2.2mm solid #0D9488; }}
+  .p-purple {{ border-top: 2.2mm solid #6D28D9; }}
+  .p-amber {{ border-top: 2.2mm solid #D97706; }}
+  .p-red {{ border-top: 2.2mm solid #DC2626; }}
+
+  .tpl-head {{
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    padding-bottom: 2.5mm;
+    border-bottom: 0.5mm solid #E2E8F0;
+  }}
+  .num-badge {{
+    width: 11mm;
+    height: 11mm;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: 22pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }}
+  .bg-slate {{ background: #1E293B; }}
+  .bg-teal {{ background: #0D9488; }}
+  .bg-purple {{ background: #6D28D9; }}
+  .bg-amber {{ background: #D97706; }}
+  .bg-red {{ background: #DC2626; }}
+
+  .tpl-titles {{
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 5mm;
-    flex: 1;
+    line-height: 1.08;
   }}
+  .tpl-en {{
+    font-size: 32pt;
+    font-weight: 800;
+  }}
+  .c-slate {{ color: #1E293B; }}
+  .c-teal {{ color: #0F766E; }}
+  .c-purple {{ color: #6D28D9; }}
+  .c-amber {{ color: #B45309; }}
+  .c-red {{ color: #DC2626; }}
+  .tpl-th {{
+    font-size: 19.5pt;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 0.8mm;
+  }}
+  .tpl-tag {{
+    margin-left: auto;
+    font-size: 16.5pt;
+    font-weight: 700;
+    padding: 1mm 3mm;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #334155;
+    border: 0.4mm solid #CBD5E1;
+    white-space: nowrap;
+  }}
+
   .fig-group {{
     display: flex;
     flex-direction: column;
-    gap: 2.5mm;
+    gap: 2.2mm;
+  }}
+  .fig-grow {{
+    margin: auto 0;
   }}
   p, li {{
     font-size: 21.5pt;
-    line-height: 1.32;
+    line-height: 1.3;
     color: #1E293B;
   }}
   .th {{
-    font-size: 20pt;
-    line-height: 1.36;
+    font-size: 19.5pt;
+    line-height: 1.33;
   }}
   ul {{
-    padding-left: 7mm;
+    padding-left: 6.5mm;
     display: flex;
     flex-direction: column;
-    gap: 2.5mm;
+    gap: 2.2mm;
   }}
   strong {{
     color: #0F172A;
   }}
   code {{
     background: #E2E8F0;
-    padding: 0.3mm 1.8mm;
-    border-radius: 1.2mm;
+    padding: 0.2mm 1.5mm;
+    border-radius: 1mm;
     font-family: Consolas, monospace;
     font-size: 0.92em;
     color: #0F172A;
   }}
   .caption {{
-    font-size: 18.5pt;
+    font-size: 18pt;
     color: #475569;
-    line-height: 1.25;
+    line-height: 1.24;
     text-align: center;
     font-weight: 600;
   }}
 
   /* FIGURES */
   .fig-wrap {{
-    border: 0.5mm solid #E2E8F0;
-    border-radius: 3.5mm;
-    padding: 2.5mm;
+    border: 0.5mm solid #CBD5E1;
+    border-radius: 3mm;
+    padding: 2mm;
     background: #FFFFFF;
     text-align: center;
   }}
@@ -301,115 +338,131 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 2mm;
+    border-radius: 1.8mm;
   }}
 
-  /* STAT CARDS */
-  .kpi-row {{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4mm;
-  }}
-  .kpi {{
-    background: #FFFBEB;
-    border: 0.7mm solid #FCD34D;
-    border-radius: 3.5mm;
-    padding: 3.5mm 3mm;
-    text-align: center;
-  }}
-  .kpi-teal {{
+  /* HORIZONTAL PIPELINE DIAGRAM */
+  .pipe-diagram {{
+    display: flex;
+    align-items: stretch;
+    gap: 1.5mm;
     background: #F0FDFA;
-    border-color: #5EEAD4;
+    border: 0.6mm solid #5EEAD4;
+    border-radius: 3mm;
+    padding: 3mm 2.5mm;
   }}
-  .kpi .val {{
-    font-size: 36pt;
-    font-weight: 800;
-    color: #B45309;
-    line-height: 1.05;
-  }}
-  .kpi-teal .val {{
-    color: #0F766E;
-  }}
-  .kpi .lbl {{
-    font-size: 18pt;
-    font-weight: 700;
-    color: #334155;
-    margin-top: 1.5mm;
-    line-height: 1.15;
-  }}
-
-  /* STAGE FLOW DIAGRAM */
-  .flow {{
+  .p-node {{
+    flex: 1;
+    background: #FFFFFF;
+    border: 0.5mm solid #0D9488;
+    border-radius: 2mm;
+    padding: 2mm 1.5mm;
+    text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 2.8mm;
+    justify-content: center;
   }}
-  .step-box {{
-    border-left: 3mm solid #0D9488;
-    background: #F0FDFA;
-    padding: 3mm 4.5mm;
-    border-radius: 2.5mm;
-  }}
-  .step-box .st-title {{
-    font-size: 22pt;
+  .p-node .pn-k {{
+    font-size: 18pt;
     font-weight: 800;
     color: #0F766E;
-    margin-bottom: 0.8mm;
+    line-height: 1.12;
   }}
-  .step-box .st-desc {{
-    font-size: 20pt;
-    color: #1E293B;
-    line-height: 1.25;
+  .p-node .pn-v {{
+    font-size: 18pt;
+    color: #334155;
+    line-height: 1.15;
+    margin-top: 0.6mm;
+  }}
+  .p-arr {{
+    display: flex;
+    align-items: center;
+    font-size: 24pt;
+    font-weight: 800;
+    color: #0D9488;
+  }}
+
+  /* METHOD BULLETS */
+  .method-list {{
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }}
+  .m-item {{
+    background: #F8FAFC;
+    border-left: 2.2mm solid #0D9488;
+    padding: 2mm 3.5mm;
+    border-radius: 1.8mm;
+    font-size: 21pt;
+    line-height: 1.24;
   }}
 
   /* TABLES */
   table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 19.5pt;
+    font-size: 20pt;
   }}
   th, td {{
     border: 0.5mm solid #CBD5E1;
-    padding: 2.6mm 3.5mm;
+    padding: 2.2mm 3mm;
     text-align: center;
     line-height: 1.2;
   }}
   th {{
-    background: #F1F5F9;
+    background: #1E293B;
     font-weight: 800;
-    color: #0F172A;
+    color: #FFFFFF;
   }}
   td.left, th.left {{
     text-align: left;
   }}
   .row-ours {{
-    background: #F0FDFA;
-    font-weight: 700;
+    background: #FEF3C7;
+    font-weight: 800;
+  }}
+  .tick-yes {{
+    color: #6D28D9;
+    font-weight: 800;
+    font-size: 24pt;
+  }}
+  .tick-no {{
+    color: #94A3B8;
+    font-size: 24pt;
+  }}
+  .note-box {{
+    background: #F8FAFC;
+    border: 0.5mm solid #CBD5E1;
+    border-radius: 2.5mm;
+    padding: 3mm 4mm;
+  }}
+  .callout-amber {{
+    background: #FFFBEB;
+    border: 0.6mm solid #FCD34D;
+    border-radius: 2.5mm;
+    padding: 2.8mm 4mm;
+  }}
+  .callout-purple {{
+    background: #F5F3FF;
+    border: 0.6mm solid #C4B5FD;
+    border-radius: 2.5mm;
+    padding: 3mm 4mm;
   }}
   .callout-red {{
     background: #FEF2F2;
     border: 0.6mm solid #FCA5A5;
-    border-radius: 3mm;
+    border-radius: 2.5mm;
     padding: 3mm 4mm;
   }}
-  .refs {{
+  .panel-bottom {{
+    flex: 0 0 auto;
+    padding: 4.5mm 6.5mm;
+    gap: 2.2mm;
+  }}
+  .refs-line {{
     font-size: 17pt;
-    line-height: 1.25;
-    color: #475569;
-    border-top: 0.5mm solid #E2E8F0;
-    padding-top: 2.5mm;
-  }}
-  .takehome {{
-    background: #0F172A;
-    color: #FFFFFF;
-    padding: 4mm 5mm;
-    border-radius: 3.5mm;
-    font-size: 21.5pt;
     line-height: 1.3;
-    border-left: 3mm solid #2DD4BF;
-  }}
-  .takehome strong {{
-    color: #5EEAD4;
+    color: #334155;
   }}
 </style>
 </head>
@@ -434,318 +487,282 @@ def build_poster_html(data: dict, imgs: dict) -> str:
     </div>
   </header>
 
-  <!-- MAIN 3-COLUMN LAYOUT -->
+  <!-- MAIN 3-COLUMN LAYOUT (TEMPLATE PANELS 1-7) -->
   <main class="columns">
 
-    <!-- COLUMN 1 -->
+    <!-- COLUMN 1: PANEL 1 & PANEL 2 -->
     <section class="col">
       <!-- PANEL 1 -->
-      <div class="panel">
-        <div class="panel-head head-slate">
-          <span>1. Problem &amp; Instructor Goals</span>
-          <span class="tag">Scope</span>
+      <div class="panel p-slate" style="flex: 0 0 auto;">
+        <div class="tpl-head">
+          <div class="num-badge bg-slate">1</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-slate">Problem &amp; Motivation</div>
+            <div class="tpl-th">ปัญหาและเหตุผล</div>
+          </div>
+          <span class="tpl-tag">Overview</span>
         </div>
-        <div class="panel-body">
+        <p><strong>Input:</strong> A 9MP smartphone photo (<code>2252×4000</code>) of a tilted, noisy, or torn 1D barcode label. <strong>Output:</strong> Localized bounding box and verified 13-digit EAN-13/UPC-A code (or safe reject).</p>
+        <p class="th">Cashiers and warehouse staff waste time and make typos typing 13 digits by hand whenever glare, 90° angle, or 1–4 missing bars stall scanners (แคชเชียร์/คลังสินค้าต้องพิมพ์เลข 13 หลักเองเมื่อบาร์โค้ดเอียง มี noise หรือขาดจนสแกนไม่ได้).</p>
+      </div>
+
+      <!-- PANEL 2 -->
+      <div class="panel p-slate" style="flex: 1;">
+        <div class="tpl-head">
+          <div class="num-badge bg-slate">2</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-slate">Dataset &amp; Ground Truth</div>
+            <div class="tpl-th">ชุดข้อมูลและเฉลยอ้างอิง</div>
+          </div>
+          <span class="tpl-tag">50 Images (18/32)</span>
+        </div>
+        <div class="fig-group fig-grow">
+          <div class="fig-wrap">
+            <img src="{imgs['grid']}" alt="2x3 Real Sample Images">
+          </div>
+          <div class="caption">Fig 1. Sampled 2×3 range of conditions: raw S25 Ultra photos (90°, cluttered tilt, dark background) plus 1:1 native-resolution heavy noise (σ=70), 3-bar physical cut, and glare variants.</div>
+        </div>
+
+        <table>
+          <tr>
+            <th class="left" style="width: 34%;">Property</th>
+            <th class="left">Value</th>
+          </tr>
+          <tr>
+            <td class="left"><strong>Images</strong></td>
+            <td class="left"><strong>50</strong> (min 40): 16 raw + 34 native <code>1040×1040</code> crops</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Capture device</strong></td>
+            <td class="left">Samsung Galaxy S25 Ultra (<code>2252×4000</code>) &amp; team phone</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Lighting conditions</strong></td>
+            <td class="left">Indoor fluorescent, specular glare, diagonal shadow, dark ISO</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Ground truth by</strong></td>
+            <td class="left">Both members (~2 hrs): read digits, verify Mod-10 &amp; draw bbox</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Dev / Test split</strong></td>
+            <td class="left"><strong>18 Dev</strong> (tuning) / <strong>32 Held-out Test</strong> (final eval)</td>
+          </tr>
+        </table>
+
+        <div class="note-box">
+          <p class="th"><strong>Ground Truth &amp; Image Ownership:</strong> All 16 base product photos were taken by Team 007x ourselves (zero external/third-party images). Both members labelled and Modulo-10 cross-checked all 13-digit codes and tight bounding boxes before splitting Dev/Test.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN 2: PANEL 3 & PANEL 4 -->
+    <section class="col">
+      <!-- PANEL 3 (TEAL = METHOD) -->
+      <div class="panel p-teal" style="flex: 1;">
+        <div class="tpl-head">
+          <div class="num-badge bg-teal">3</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-teal">Method</div>
+            <div class="tpl-th">วิธีการ (100% Classical DIP · Zero AI)</div>
+          </div>
+        </div>
+
+        <!-- PIPELINE DIAGRAM -->
+        <div class="pipe-diagram">
+          <div class="p-node"><div class="pn-k">Input</div><div class="pn-v">9MP Photo</div></div>
+          <div class="p-arr">→</div>
+          <div class="p-node"><div class="pn-k">S1 · Scale</div><div class="pn-v">1100px + MAD</div></div>
+          <div class="p-arr">→</div>
+          <div class="p-node"><div class="pn-k">S2 · Tensor</div><div class="pn-v">360° + Sobel</div></div>
+          <div class="p-arr">→</div>
+          <div class="p-node"><div class="pn-k">S3 · Align</div><div class="pn-v">Normal + Hough</div></div>
+          <div class="p-arr">→</div>
+          <div class="p-node"><div class="pn-k">S4 · Denoise</div><div class="pn-v">1×k<sub>v</sub> + 21 Lines</div></div>
+          <div class="p-arr">→</div>
+          <div class="p-node"><div class="pn-k">S5 · Decode</div><div class="pn-v">LUT + Mod-10</div></div>
+        </div>
+
+        <!-- STEP-BY-STEP IMAGES -->
+        <div class="fig-group fig-grow">
+          <div class="fig-wrap">
+            <img src="{imgs['steps']}" alt="Step-by-Step Pipeline Output">
+          </div>
+          <div class="caption">Fig 2. Step-by-step output on the SAME broken-3-bar image (<code>rbroken_03_3bar_vert</code>): Coarse ROI → Tensor Coherency → CCA → Hough Align → Vertical Denoise 21 Lines → Mod-10 solves digit <code>4</code> → <strong>8854060607011</strong>.</div>
+        </div>
+
+        <!-- 1-LINE REASONS & SETTLED PARAMETERS -->
+        <div class="method-list">
+          <div class="m-item"><strong>S1 Coarse Scale (<code>max_loc_dim=1100</code>, MAD guard):</strong> Downscales localization while keeping full-res decode crops; cuts 9MP time {sp['speedup_x']:.1f}× ({sp['mean_no_coarse_ms']:.1f} → {sp['mean_coarse_ms']:.1f} ms).</div>
+          <div class="m-item"><strong>S2 Structure Tensor (<code>σ<sub>w</sub></code> + Sobel bridge):</strong> Measures 360° bar coherency and rejects 2D QR/text; directional <code>|Gx|−|Gy|</code> drops 45°/90° shots.</div>
+          <div class="m-item"><strong>S3 Bar-Normal Align + Hough (<code>±18°</code>):</strong> Rotates along ½ atan2(2J<sub>xy</sub>, J<sub>xx</sub>−J<sub>yy</sub>) instead of raw contours so scanlines cross bars at 90°.</div>
+          <div class="m-item"><strong>S4 Vertical Blur (<code>1×k<sub>v</sub></code>, <code>21</code> scanlines):</strong> Smooths strictly along bars via 25/50/75% fusion; 2D Gaussian smears 1T edges.</div>
+          <div class="m-item"><strong>S5 7-bit LUT + 3-Tier Recovery:</strong> Center-Guard <code>01010</code> anchor + unique Mod-10 inverse (<code>gcd(3,10)=1</code>) + tear guard stops false reads (0 FP). All parameters tuned on 18 Dev images only.</div>
+        </div>
+      </div>
+
+      <!-- PANEL 4 (PURPLE = OUR OWN TWIST) -->
+      <div class="panel p-purple" style="flex: 0 0 auto;">
+        <div class="tpl-head">
+          <div class="num-badge bg-purple">4</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-purple">Our Own Twist</div>
+            <div class="tpl-th">มุมของเราเอง (Creativity Claim)</div>
+          </div>
+          <span class="tpl-tag">+10 Bonus Marks</span>
+        </div>
+
+        <div class="callout-purple">
+          <p>We claim <strong>F2 (+4)</strong>, <strong>F3 (+3)</strong>, and <strong>F4 (+3)</strong>: combining 1D vertical-only denoising with Center-Guard anchoring and unique Mod-10 erasure recovery solves 1–4 missing bars where standard Otsu scores <code>0%</code> (<strong>F2</strong>), on a custom 50-image S25 Ultra dataset with real tears and heavy ISO grain (<strong>F3</strong>). We rigorously compare Baseline vs Ours on 32 held-out Test images plus a 9MP speed ablation (<code>{sp['speedup_x']:.1f}×</code> faster, <code>0 FP</code>) (<strong>F4</strong>).</p>
+        </div>
+
+        <table>
+          <tr>
+            <th class="left">Claim</th>
+            <th style="width: 14%;">Tick</th>
+            <th style="width: 14%;">Bonus</th>
+          </tr>
+          <tr>
+            <td class="left"><strong>F1</strong> · unusual but genuinely useful problem</td>
+            <td class="tick-no">☐</td>
+            <td>+4</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>F2</strong> · a trick that makes the hard part easy</td>
+            <td class="tick-yes">☑</td>
+            <td><strong>+4</strong></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>F3</strong> · a deliberately hard dataset</td>
+            <td class="tick-yes">☑</td>
+            <td><strong>+3</strong></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>F4</strong> · a rigorous comparison of two methods</td>
+            <td class="tick-yes">☑</td>
+            <td><strong>+3</strong></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- COLUMN 3: PANEL 5, PANEL 6, PANEL 7 -->
+    <section class="col">
+      <!-- PANEL 5 (AMBER = QUANTITATIVE RESULTS) -->
+      <div class="panel p-amber" style="flex: 1;">
+        <div class="tpl-head">
+          <div class="num-badge bg-amber">5</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-amber">Quantitative Results</div>
+            <div class="tpl-th">ผลเชิงตัวเลข (Held-Out Test Only · n=32)</div>
+          </div>
+        </div>
+
+        <table>
+          <tr>
+            <th class="left">Method (Held-out Test)</th>
+            <th>Exact Decode Acc</th>
+            <th>Loc Acc (IoU≥0.45)</th>
+            <th>Checksum Integrity</th>
+            <th>9MP Speed (3× S25U)</th>
+          </tr>
+          <tr>
+            <td class="left">Baseline (Otsu, 1-line)</td>
+            <td>{bt['decoding_acc']:.1f}%</td>
+            <td>{bt['localization_acc']:.1f}%</td>
+            <td>{bt['checksum_integrity']:.0f}% ({bt['false_positives']} FP)</td>
+            <td>{sp['mean_no_coarse_ms']:.1f} ms (Full-Res)</td>
+          </tr>
+          <tr class="row-ours">
+            <td class="left">Ours (Team 007x)</td>
+            <td>{ot['decoding_acc']:.1f}%</td>
+            <td>{ot['localization_acc']:.1f}%</td>
+            <td>{ot['checksum_integrity']:.0f}% ({ot['false_positives']} FP)</td>
+            <td>{sp['mean_coarse_ms']:.1f} ms ({sp['speedup_x']:.1f}× Faster)</td>
+          </tr>
+        </table>
+
+        <div class="fig-group">
+          <div class="fig-wrap">
+            <img src="{imgs['study']}" alt="Parameter Studies">
+          </div>
+          <div class="caption">Fig 3. Parameter studies on 4 real bases: (A) Missing 0–5 vertical bars (Ours <code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Gaussian noise σ = 0..80. Test mean latency: <code>{ot['mean_ms']:.1f} ms</code> (Med <code>{ot['median_ms']:.1f} ms</code>), Mean IoU: <code>{bt['mean_iou']:.3f} → {ot['mean_iou']:.3f}</code>.</div>
+        </div>
+
+        <div class="fig-group fig-grow">
+          <div class="fig-wrap">
+            <img src="{imgs['bench']}" alt="Category Breakdown Chart">
+          </div>
+          <div class="caption">Fig 4. Category accuracy breakdown across all 43 non-failure real-centric images (<code>00</code>: {c0_o}/{c0_n}, <code>02</code>: {c2_o}/{c2_n}, <code>03</code>: {c3_o}/{c3_n}, <code>04</code> Shadow &amp; 45°–180° Skew: <strong>{c4_o}/{c4_n} = 100%</strong>).</div>
+        </div>
+
+        <div class="callout-amber">
+          <p class="th"><strong>Why These Metrics Fit:</strong> Retail checkout requires exact 13-digit match and <strong>100% Checksum Integrity (0 FP)</strong> so damaged barcodes never mischarge, while <strong>9MP Latency</strong> proves real-time smartphone viability (4/4 Test shadow/skew pass at 100%).</p>
+        </div>
+      </div>
+
+      <!-- PANEL 6 (RED = FAILURE CASES) -->
+      <div class="panel p-red" style="flex: 0 0 auto;">
+        <div class="tpl-head">
+          <div class="num-badge bg-red">6</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-red">Failure Cases</div>
+            <div class="tpl-th">กรณีที่พัง (3 Real Failing Inputs)</div>
+          </div>
+        </div>
+
+        <div class="fig-group">
+          <div class="fig-wrap">
+            <img src="{imgs['failures']}" alt="3 Actual Real Failing Inputs">
+          </div>
+          <div class="caption">Fig 5. Actual failing real photos showing localized ROI (when found) and safe <code>REJECTED (None)</code> output (0 False Positives).</div>
+        </div>
+
+        <div class="callout-red">
           <ul>
-            <li class="th"><strong>Latency Gap:</strong> Full-res 9MP smartphone scans (<code>2252×4000</code>) took 452+ ms in localization alone → target <strong>&lt;100 ms</strong> via Coarse-to-Fine scaling.</li>
-            <li class="th"><strong>Real-World Noise &amp; Rotation:</strong> Untouched Samsung S25 Ultra photos exhibit 90°/45° skew, glare, ISO noise, where single-scale Otsu fails completely (<code>{bt['decoding_acc']}%</code>).</li>
-            <li class="th"><strong>Broken 1–4 Bars:</strong> Physical scratches wiping out bars or outer guards break direct 95-bit lookup → target <strong>algebraic Mod-10 recovery with 0 FP</strong>.</li>
+            <li class="th"><strong>1. Nivea Bottle (<code>real_03</code>) — Stage 2/4:</strong> Specular flash glare + curved text inside quiet zone break 1D bar continuity → <em>Fix:</em> glare inpainting.</li>
+            <li class="th"><strong>2. Skechers Shelf UPC-A (<code>225900</code>) — Stage 4/5:</strong> Shallow-DoF camera defocus merges <code>1T</code> bars below Nyquist → <em>Fix:</em> 1D Wiener deblurring.</li>
+            <li class="th"><strong>3. Code-128 Plushie Tag (<code>225906</code>) — Stage 5:</strong> Localized cleanly, then Mod-10/95-bit gate rejects non-EAN-13 symbology → <em>Fix:</em> Code-128 LUT.</li>
           </ul>
         </div>
       </div>
 
-      <!-- PANEL 2 -->
-      <div class="panel" style="flex: 1;">
-        <div class="panel-head head-slate">
-          <span>2. Option B Real-Centric Dataset</span>
-          <span class="tag">50 Images (18 Dev / 32 Test)</span>
-        </div>
-        <div class="panel-body">
-          <div class="fig-group">
-            <div class="fig-wrap">
-              <img src="{imgs['grid']}" alt="2x3 Real Dataset Samples">
-            </div>
-            <div class="caption">Fig 1. Sampled real-photo inputs: raw S25 Ultra shots (90°, cluttered, dark) + 1:1 native-resolution noisy, 3-bar broken, and glare variants.</div>
-          </div>
-          <table>
-            <tr>
-              <th class="left">Category (<code>ground_truth.json</code>)</th>
-              <th>N</th>
-              <th>Baseline</th>
-              <th>Ours</th>
-            </tr>
-            <tr>
-              <td class="left">00 · Untouched Real Photos</td>
-              <td>{c0_n}</td>
-              <td>{c0_b}/{c0_n}</td>
-              <td class="row-ours">{c0_o}/{c0_n}</td>
-            </tr>
-            <tr>
-              <td class="left">02 · Heavy Noise (ISO/S&amp;P)</td>
-              <td>{c2_n}</td>
-              <td>{c2_b}/{c2_n}</td>
-              <td class="row-ours">{c2_o}/{c2_n}</td>
-            </tr>
-            <tr>
-              <td class="left">03 · Broken 1–4 Bars &amp; Guards</td>
-              <td>{c3_n}</td>
-              <td>{c3_b}/{c3_n}</td>
-              <td class="row-ours">{c3_o}/{c3_n}</td>
-            </tr>
-            <tr>
-              <td class="left">04 · Shadow, Glare, ±45°/180°</td>
-              <td>{c4_n}</td>
-              <td>{c4_b}/{c4_n}</td>
-              <td class="row-ours">{c4_o}/{c4_n} (100%)</td>
-            </tr>
-            <tr>
-              <td class="left">05 · Real &amp; Stress Failure Cases</td>
-              <td>7</td>
-              <td colspan="2">Strict 0 FP Verification Set (Must Reject)</td>
-            </tr>
-          </table>
-          <div class="fig-group">
-            <div class="fig-wrap">
-              <img src="{imgs['bench']}" alt="Category Accuracy Chart">
-            </div>
-            <div class="caption">Fig 2. Baseline vs Ours accuracy across all 43 non-failure real-centric benchmark images (<strong>100%</strong> on Shadow &amp; 45°–180° Skew).</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 3 -->
-      <div class="panel">
-        <div class="panel-head head-teal">
-          <span>3. Classical Method Pipeline</span>
-          <span class="tag">Method · 0% AI</span>
-        </div>
-        <div class="panel-body">
-          <div class="flow">
-            <div class="step-box">
-              <div class="st-title">Stage 1 · Coarse-to-Fine + MAD Noise Guard</div>
-              <div class="st-desc">Downscale to <code>1100 px</code> max for O(HW) localization; crop native full-res pixels for decode. Auto-toggle Median vs Gaussian blur via Laplacian MAD.</div>
-            </div>
-            <div class="step-box">
-              <div class="st-title">Stage 2 · 360° Structure Tensor Coherency</div>
-              <div class="st-desc">Compute √((J<sub>xx</sub> − J<sub>yy</sub>)<sup>2</sup> + 4J<sub>xy</sub><sup>2</sup>) to locate barcodes at any angle (0°–360°) and reject QR/text, plus Sobel fallback for gaps.</div>
-            </div>
-            <div class="step-box">
-              <div class="st-title">Stage 3 · Bar-Normal Align + Hough Deskew</div>
-              <div class="st-desc">Rotate ROI along dominant bar normal ½ atan2(2J<sub>xy</sub>, J<sub>xx</sub> − J<sub>yy</sub>), refine skew via Canny + Hough transform.</div>
-            </div>
-            <div class="step-box">
-              <div class="st-title">Stage 4 · Anisotropic Vertical Blur + 21-Line Fusion</div>
-              <div class="st-desc">Smooth strictly vertically <code>cv2.blur(1, k_v)</code> (zero horizontal bar blur), extract 21 scanlines + 25/50/75% order-statistic fusion.</div>
-            </div>
-            <div class="step-box">
-              <div class="st-title">Stage 5 · Vectorized LUT + 3-Tier Recovery</div>
-              <div class="st-desc">O(1) 7-bit LUT voting → Center-Guard <code>01010</code> anchor → Mod-10 algebraic erasure solve with physical tear contradiction guard.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COLUMN 2 -->
-    <section class="col">
-      <!-- PANEL 4 -->
-      <div class="panel" style="flex: 0 0 auto;">
-        <div class="panel-head head-purple">
-          <span>4. Step-by-Step Pipeline Output</span>
-          <span class="tag">rbroken_03_3bar_vert (Same Image)</span>
-        </div>
-        <div class="panel-body">
-          <div class="fig-wrap">
-            <img src="{imgs['steps']}" alt="Step-by-Step Visual Output">
-          </div>
-          <div class="caption">Fig 3. Same S25 Ultra photo with 3 physical bars erased across Stages 1–5: Structure Tensor isolates ROI, Hough deskews, 21-line fusion bridges intact rows, and Mod-10 algebra solves missing digit <code>4</code> → <strong>8854060607011</strong> (<code>erasure_1digit</code>).</div>
-        </div>
-      </div>
-
-      <!-- PANEL 5 -->
-      <div class="panel" style="flex: 1;">
-        <div class="panel-head head-amber">
-          <span>5. Quantitative Results &amp; Parameter Studies</span>
-          <span class="tag">Held-Out Test (n=32)</span>
-        </div>
-        <div class="panel-body">
-          <div class="kpi-row">
-            <div class="kpi kpi-teal">
-              <div class="val">{ot['decoding_acc']:.1f}%</div>
-              <div class="lbl">Test Decode Rate<br>(vs {bt['decoding_acc']:.1f}% Base)</div>
-            </div>
-            <div class="kpi kpi-teal">
-              <div class="val">{ot['localization_acc']:.1f}%</div>
-              <div class="lbl">Test Localization<br>(vs {bt['localization_acc']:.1f}% Base)</div>
-            </div>
-            <div class="kpi">
-              <div class="val">{sp['speedup_x']:.1f}x</div>
-              <div class="lbl">9MP Speedup<br>({sp['mean_no_coarse_ms']:.0f}→{sp['mean_coarse_ms']:.0f} ms)</div>
-            </div>
-            <div class="kpi kpi-teal">
-              <div class="val">{ot['checksum_integrity']:.0f}%</div>
-              <div class="lbl">Checksum Integrity<br>(0 False Positives)</div>
-            </div>
-          </div>
-
-          <div class="fig-group">
-            <div class="fig-wrap">
-              <img src="{imgs['study']}" alt="Parameter Studies">
-            </div>
-            <div class="caption">Fig 4. Controlled sweeps on 4 real bases: (A) Missing 0–5 vertical bars (<code>[100, 75, 75, 50, 25, 0]%</code> vs Baseline <code>[25, 0, 0, 0, 0, 0]%</code>); (B) Additive Gaussian noise σ = 0..80.</div>
-          </div>
-
-          <table>
-            <tr>
-              <th class="left">Evaluation Split / Benchmark</th>
-              <th>Loc Acc</th>
-              <th>Decode Acc</th>
-              <th>Mean IoU</th>
-              <th>Mean Latency</th>
-              <th>FP</th>
-            </tr>
-            <tr>
-              <td class="left">Baseline · Held-out Test (n=32)</td>
-              <td>{bt['localization_acc']:.1f}%</td>
-              <td>{bt['decoding_acc']:.1f}%</td>
-              <td>{bt['mean_iou']:.3f}</td>
-              <td>{bt['mean_ms']:.1f} ms (early-fail)</td>
-              <td>{bt['false_positives']}</td>
-            </tr>
-            <tr class="row-ours">
-              <td class="left">Ours (007x) · Held-out Test (n=32)</td>
-              <td>{ot['localization_acc']:.1f}%</td>
-              <td>{ot['decoding_acc']:.1f}%</td>
-              <td>{ot['mean_iou']:.3f}</td>
-              <td>{ot['mean_ms']:.1f} ms (Med {ot['median_ms']:.1f})</td>
-              <td>{ot['false_positives']}</td>
-            </tr>
-            <tr>
-              <td class="left">Ours (007x) · Dev Split (n=18)</td>
-              <td>{od['localization_acc']:.1f}%</td>
-              <td>{od['decoding_acc']:.1f}%</td>
-              <td>{od['mean_iou']:.3f}</td>
-              <td>{od['mean_ms']:.1f} ms (Med {od['median_ms']:.1f})</td>
-              <td>{od['false_positives']}</td>
-            </tr>
-          </table>
-
-          <table>
-            <tr>
-              <th class="left">9MP Photo Speed Ablation (2252×4000)</th>
-              <th>No Coarse-to-Fine</th>
-              <th>Coarse-to-Fine</th>
-              <th>Speedup</th>
-            </tr>
-            <tr>
-              <td class="left"><code>225849.jpg</code> (real_14_glade_can)</td>
-              <td>436.3 ms</td>
-              <td><strong>47.3 ms</strong></td>
-              <td><strong>9.2x</strong></td>
-            </tr>
-            <tr>
-              <td class="left"><code>225818.jpg</code> (real_11_interpharma)</td>
-              <td>474.5 ms</td>
-              <td><strong>61.0 ms</strong></td>
-              <td><strong>7.8x</strong></td>
-            </tr>
-            <tr>
-              <td class="left"><code>225841.jpg</code> (real_13_pink_pouch)</td>
-              <td>447.6 ms</td>
-              <td><strong>51.7 ms</strong></td>
-              <td><strong>8.7x</strong></td>
-            </tr>
-            <tr class="row-ours">
-              <td class="left">Mean across 3 × 9MP S25 Ultra Photos</td>
-              <td>{sp['mean_no_coarse_ms']:.1f} ms</td>
-              <td>{sp['mean_coarse_ms']:.1f} ms</td>
-              <td>{sp['speedup_x']:.1f}x Faster</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- COLUMN 3 -->
-    <section class="col">
-      <!-- PANEL 6 -->
-      <div class="panel" style="flex: 0 0 auto;">
-        <div class="panel-head head-red">
-          <span>6. Real-World Failure Cases</span>
-          <span class="tag">Failure Analysis</span>
-        </div>
-        <div class="panel-body">
-          <div class="fig-wrap">
-            <img src="{imgs['failures']}" alt="3 Real Failure Cases">
-          </div>
-          <div class="callout-red">
-            <ul>
-              <li class="th"><strong>1. Nivea Roll-On (<code>real_03</code>) — Stage 2/4:</strong> Specular bottle glare + printed bottle text violate quiet-zone assumptions, breaking 1D transition continuity.</li>
-              <li class="th"><strong>2. Skechers Shelf UPC-A (<code>225900</code>) — Stage 4/5:</strong> Shallow-DoF camera defocus merges adjacent <code>1T</code> bars below Nyquist resolution.</li>
-              <li class="th"><strong>3. Code-128 Plushie Tag (<code>225906</code>) — Stage 5:</strong> Structure Tensor localizes tag cleanly, then Mod-10/95-bit gate rejects non-EAN-13 symbology (<strong>0 FP</strong>).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <!-- PANEL 7 -->
-      <div class="panel">
-        <div class="panel-head head-red">
-          <span>7. Failure Mode Matrix (F1–F4)</span>
-          <span class="tag">Mitigations</span>
-        </div>
-        <div class="panel-body">
-          <table>
-            <tr>
-              <th class="left">Failure Mode</th>
-              <th class="left">Root Cause</th>
-              <th class="left">Classical Fix &amp; Result</th>
-            </tr>
-            <tr>
-              <td class="left"><strong>F1</strong> · Guard Loss</td>
-              <td class="left">Ink peel hits Start/End <code>101</code></td>
-              <td class="left">Center-Guard <code>01010</code> matched filter (<code>rbroken_11/12</code> pass)</td>
-            </tr>
-            <tr>
-              <td class="left"><strong>F2</strong> · 45°/90° Tilt</td>
-              <td class="left">Sobel-X drops vertical bars</td>
-              <td class="left">360° Structure Tensor (<code>8/8 = 100%</code> on <code>04_shadow_skew</code>)</td>
-            </tr>
-            <tr>
-              <td class="left"><strong>F3</strong> · Grain &amp; Cuts</td>
-              <td class="left">2D blur smears <code>1T</code> edges</td>
-              <td class="left">Vertical-only <code>(1, k_v)</code> + 21-line fusion + Mod-10</td>
-            </tr>
-            <tr>
-              <td class="left"><strong>F4</strong> · Deep Blur / ≥5 Bars</td>
-              <td class="left">Information loss past algebraic bound</td>
-              <td class="left">Contradiction gate rejects cleanly (<code>FP = 0</code>)</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-
-      <!-- PANEL 8 -->
-      <div class="panel" style="flex: 1;">
-        <div class="panel-head head-slate">
-          <span>8. Take-Home, Conclusion &amp; References</span>
-          <span class="tag">KMUTT · 007x</span>
-        </div>
-        <div class="panel-body">
-          <div class="takehome">
-            <strong>Take-Home:</strong> Classical Coarse-to-Fine Structure Tensor + Vertical-Only Denoising + Algebraic Mod-10 Recovery speeds up 9MP scans by <strong>{sp['speedup_x']:.1f}× ({sp['mean_coarse_ms']:.0f} ms)</strong>, lifts Held-out Test accuracy from <strong>{bt['decoding_acc']:.1f}% → {ot['decoding_acc']:.1f}%</strong>, and maintains <strong>100% checksum safety (0 FP)</strong> without AI.
-          </div>
-          <p class="th"><strong>Future Work:</strong> 1D Wiener / Richardson-Lucy deconvolution for Stage 4/5 camera defocus (<code>225900</code>), plus multi-symbology Code-128 LUT decoding (<code>225906</code>).</p>
-          <p class="th"><strong>Interactive Studio &amp; Capture Device:</strong> Tested on <strong>Samsung Galaxy S25 Ultra</strong> raw 9MP photos; includes an interactive 5-stage Web Studio (<code>python app.py</code>) for live inspection of Coherency maps, Hough deskew, 21-scanline profiles, and 3-tier Mod-10 recovery.</p>
-          <p class="th"><strong>Reproducibility Checklist:</strong> All tables and plots come directly from running <code>python evaluate.py</code> on <code>test_images/ground_truth.json</code> with zero manual edits.</p>
-          <div class="refs">
-            <strong>References:</strong> [1] Gonzalez &amp; Woods, <em>Digital Image Processing</em>, 4th Ed. [2] GS1 General Specifications (EAN-13 / UPC-A Symbology &amp; Mod-10 Check Digit). [3] Gallo &amp; Manduchi (2011), <em>Reading 1D Barcodes with Mobile Phones Using Deformable Templates</em>, IEEE TPAMI. [4] Jähne, <em>Digital Image Processing</em> (Structure Tensor Coherency).
+      <div class="panel p-slate" style="flex: 0 0 auto;">
+        <div class="tpl-head">
+          <div class="num-badge bg-slate">7</div>
+          <div class="tpl-titles">
+            <div class="tpl-en c-slate">Conclusion &amp; Limits</div>
+            <div class="tpl-th">สรุปและข้อจำกัด</div>
           </div>
         </div>
+        <p><strong>Works:</strong> Reaches <strong>{ot['decoding_acc']:.1f}%</strong> Held-out Test decode (4.2× Baseline), <strong>{sp['speedup_x']:.1f}×</strong> faster 9MP localization (<code>{sp['mean_coarse_ms']:.1f} ms</code>), and <strong>0 FP</strong> on clean, skewed, noisy, and 1–4 bar broken labels.</p>
+        <p><strong>Does Not Work:</strong> Fails on strong optical defocus (<code>225900</code>), severe tears wiping ≥5 bars or 2+ digits, and non-EAN-13/UPC-A codes (<code>225906</code>).</p>
+        <p class="th"><strong>With one more month, we would:</strong> add 1D Wiener deconvolution in Stage 4 for shelf defocus and a Code-128 lookup table in Stage 5 (ถ้ามีเวลาอีก 1 เดือน เราจะเพิ่ม 1D deconvolution แก้ภาพเบลอ และรองรับ Code-128).</p>
       </div>
     </section>
 
   </main>
+
+  <!-- PANEL 8: FULL-WIDTH BOTTOM REFERENCES & IMAGE CREDITS -->
+  <footer class="panel p-slate panel-bottom">
+    <div class="tpl-head" style="padding-bottom: 1.5mm;">
+      <div class="num-badge bg-slate">8</div>
+      <div class="tpl-titles" style="flex-direction: row; align-items: baseline; gap: 5mm;">
+        <div class="tpl-en c-slate">References &amp; Image Credits</div>
+        <div class="tpl-th" style="margin-top: 0;">เอกสารอ้างอิงและเครดิตภาพ</div>
+      </div>
+      <span class="tpl-tag">All Metrics Verified via <code>python evaluate.py</code></span>
+    </div>
+    <p class="refs-line">
+      <strong>References:</strong> [1] R. C. Gonzalez &amp; R. E. Woods, <em>Digital Image Processing</em> (4th Ed.). &nbsp;·&nbsp;
+      [2] GS1 General Specifications (EAN-13 / UPC-A Symbology &amp; Mod-10 Checksum). &nbsp;·&nbsp;
+      [3] O. Gallo &amp; R. Manduchi (2011), <em>Reading 1D Barcodes with Mobile Phones Using Deformable Templates</em>, IEEE TPAMI. &nbsp;·&nbsp;
+      [4] B. Jähne, <em>Digital Image Processing</em> (Local Structure Tensor Coherency). &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Image Credits:</strong> 100% captured by Team 007x (KMUTT) — zero third-party images used. &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Code:</strong> <code>{REPO_URL}</code>
+    </p>
+  </footer>
 </div>
 </body>
 </html>
